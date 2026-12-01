@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import { DocSection, DocTable, DocsPage } from "@/components/docs/docs-page"
+import { Button } from "@/components/ui/button"
 import { pagerFor } from "@/lib/docs-nav"
 
 export const metadata: Metadata = {
@@ -71,6 +72,7 @@ export default function TypographyDocsPage() {
         { id: "samples", label: "Samples" },
         { id: "families", label: "Font families" },
         { id: "scale", label: "Scale" },
+        { id: "burmese", label: "Burmese" },
         { id: "usage", label: "Usage" },
       ]}
       {...pagerFor("/docs/typography")}
@@ -134,6 +136,32 @@ export default function TypographyDocsPage() {
             ["bold", "700"],
           ]}
         />
+      </DocSection>
+
+      <DocSection id="burmese" title="Burmese">
+        <p className="text-muted-foreground">
+          Set <code className="font-mono text-sm">lang=&quot;my&quot;</code> on
+          the page or container. The tokens then use Noto Sans Myanmar and
+          taller line heights. Load the font in your app and expose it as{" "}
+          <code className="font-mono text-sm">--font-noto-myanmar</code>.
+        </p>
+        <div lang="my" className="space-y-3 rounded-xl border p-5">
+          <p className="font-heading text-2xl font-semibold">
+            ကုန်လက်ကျန် စီမံခန့်ခွဲမှု
+          </p>
+          <p className="text-base">
+            ရန်ကုန်နှင့် မန္တလေးရှိ ဆိုင်များမှ နေ့စဉ်သုံး ပစ္စည်းများကို
+            ဝယ်ယူပါ။
+          </p>
+          <p className="text-sm text-muted-foreground">
+            ပစ္စည်းအုပ်စု ၅ ခု
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm">ဆိုင်ကြည့်မည်</Button>
+            <Button>ခြင်းထဲထည့်မည်</Button>
+            <Button variant="outline">ဆိုင်ဖွင့်မည်</Button>
+          </div>
+        </div>
       </DocSection>
 
       <DocSection id="usage" title="Usage">

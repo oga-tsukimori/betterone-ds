@@ -2,9 +2,17 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "betterone-tokens",
   "title": "BetterOne tokens",
-  "description": "Semantic color tokens (Light and Dark) aligned with the BetterOne Figma variables.",
+  "description": "Light and Dark colors, radius, control sizes, spacing, icon, stroke, z-index and layout tokens, plus Burmese typography, aligned with the BetterOne Figma variables.",
   "cssVars": {
-    "theme": {},
+    "theme": {
+      "radius-sm": "calc(var(--radius) * 0.75)",
+      "radius-md": "var(--radius)",
+      "radius-lg": "calc(var(--radius) * 1.25)",
+      "radius-xl": "calc(var(--radius) * 1.75)",
+      "radius-2xl": "calc(var(--radius) * 2.25)",
+      "radius-3xl": "calc(var(--radius) * 2.75)",
+      "radius-4xl": "calc(var(--radius) * 3.25)"
+    },
     "light": {
       "background": "#ffffff",
       "foreground": "#090b0c",
@@ -99,6 +107,98 @@
       "sidebar-accent-foreground": "#f1f3f3",
       "sidebar-border": "#394447",
       "sidebar-ring": "#45eaa5"
+    }
+  },
+  "css": {
+    ":root": {
+      "--spacing-0": "0px",
+      "--spacing-0-5": "2px",
+      "--spacing-1": "4px",
+      "--spacing-1-5": "6px",
+      "--spacing-2": "8px",
+      "--spacing-3": "12px",
+      "--spacing-4": "16px",
+      "--spacing-5": "20px",
+      "--spacing-6": "24px",
+      "--spacing-8": "32px",
+      "--spacing-10": "40px",
+      "--spacing-11": "44px",
+      "--spacing-12": "48px",
+      "--spacing-14": "56px",
+      "--spacing-16": "64px",
+      "--spacing-20": "80px",
+      "--spacing-24": "96px",
+      "--size-control-sm": "32px",
+      "--size-control-md": "36px",
+      "--size-control-lg": "40px",
+      "--size-touch-target": "44px",
+      "--icon-size-xs": "12px",
+      "--icon-size-sm": "16px",
+      "--icon-size-md": "20px",
+      "--icon-size-lg": "24px",
+      "--icon-stroke-regular": "1.5px",
+      "--icon-stroke-bold": "2px",
+      "--stroke-default": "1px",
+      "--stroke-medium": "1.5px",
+      "--stroke-thick": "2px",
+      "--radius-none": "0px",
+      "--radius-full": "9999px",
+      "--font-weight-regular": "400",
+      "--font-weight-medium": "500",
+      "--font-weight-semibold": "600",
+      "--font-weight-bold": "700",
+      "--layout-columns": "12",
+      "--layout-gutter": "24px",
+      "--layout-margin": "48px",
+      "--layout-frame-width": "1280px",
+      "--z-base": "0",
+      "--z-raised": "10",
+      "--z-sticky": "20",
+      "--z-dropdown": "30",
+      "--z-overlay": "40",
+      "--z-modal": "50",
+      "--z-popover": "60",
+      "--z-toast": "70"
+    },
+    "@media (max-width: 79.99rem)": {
+      ":root": {
+        "--size-control-sm": "40px",
+        "--size-control-md": "44px",
+        "--size-control-lg": "48px",
+        "--layout-columns": "8",
+        "--layout-gutter": "24px",
+        "--layout-margin": "32px",
+        "--layout-frame-width": "768px"
+      }
+    },
+    "@media (max-width: 47.99rem)": {
+      ":root": {
+        "--layout-columns": "4",
+        "--layout-gutter": "16px",
+        "--layout-margin": "16px",
+        "--layout-frame-width": "375px"
+      }
+    },
+    "@layer base": {
+      ":lang(my)": {
+        "font-family": "var(--font-sans, ui-sans-serif), var(--font-noto-myanmar, \"Noto Sans Myanmar\"), \"Myanmar Text\", Pyidaungsu, sans-serif",
+        "line-height": "1.7"
+      }
+    },
+    ":lang(my) .font-heading, .font-heading:lang(my)": {
+      "font-family": "var(--font-heading, ui-sans-serif), var(--font-noto-myanmar, \"Noto Sans Myanmar\"), \"Myanmar Text\", Pyidaungsu, sans-serif"
+    },
+    ":lang(my)": {
+      "--text-xs--line-height": "20px",
+      "--text-sm--line-height": "24px",
+      "--text-base--line-height": "28px",
+      "--text-lg--line-height": "32px",
+      "--text-xl--line-height": "36px",
+      "--text-2xl--line-height": "40px",
+      "--text-3xl--line-height": "48px",
+      "--text-4xl--line-height": "56px",
+      "--text-5xl--line-height": "72px",
+      "--text-6xl--line-height": "90px"
     }
   },
   "type": "registry:theme"

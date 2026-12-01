@@ -13,7 +13,7 @@ const help = `betterone-ds — BetterOne design system CLI
 Usage:
   betterone-ds init                 Connect the @betterone registry in components.json
   betterone-ds add <name...>        Add components (and their dependencies)
-  betterone-ds add tokens           Add the Light/Dark color tokens
+  betterone-ds add tokens           Add colors, sizes, z-index and Burmese type tokens
   betterone-ds list                 List available items
 
 Examples:
