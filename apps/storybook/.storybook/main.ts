@@ -25,7 +25,7 @@ const config: StorybookConfig = {
     },
   },
   staticDirs: ["../../docs/public"],
-  storySorts: [{ order: ["Foundations", "Forms & Inputs", "Display & Data", "Navigation", "Overlay & Feedback", "Chat", "Layout"] }],
+  storySorts: [{ order: ["Pages", "Foundations", "Forms & Inputs", "Display & Data", "Navigation", "Overlay & Feedback", "Chat", "Layout"] }],
 }
 
 export default config
