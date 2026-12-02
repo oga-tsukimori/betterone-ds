@@ -4,7 +4,7 @@ const config: StorybookConfig = {
   stories: ["../stories/**/*.stories.@(ts|tsx)"],
   addons: ["@storybook/addon-a11y", "@storybook/addon-docs"],
   framework: "@storybook/nextjs-vite",
-  staticDirs: ["../public"],
+  staticDirs: ["../../docs/public"],
 }
 
 export default config

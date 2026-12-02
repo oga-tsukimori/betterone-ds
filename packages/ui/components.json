@@ -5,7 +5,7 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "app/globals.css",
+    "css": "styles/globals.css",
     "baseColor": "mist",
     "cssVariables": true,
     "prefix": ""
@@ -22,6 +22,6 @@
   "menuColor": "default",
   "menuAccent": "subtle",
   "registries": {
-    "@betterone": "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/public/r/{name}.json"
+    "@betterone": "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/{name}.json"
   }
 }

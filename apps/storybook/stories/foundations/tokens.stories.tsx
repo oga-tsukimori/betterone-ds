@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 import * as React from "react"
 
-import registry from "../../registry.json"
+import registry from "../../../../packages/ui/registry.json"
 
 // Token names come from the registry (what products install). Values are read live,
 // so they follow the theme toolbar and the viewport.

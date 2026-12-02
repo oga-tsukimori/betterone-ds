@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -19,7 +23,21 @@
       }
     ],
     "paths": {
-      "@/*": ["./*"]
+      "@/components/ui/*": [
+        "../../packages/ui/components/ui/*"
+      ],
+      "@/components/theme-provider": [
+        "../../packages/ui/components/theme-provider"
+      ],
+      "@/lib/utils": [
+        "../../packages/ui/lib/utils"
+      ],
+      "@/hooks/use-mobile": [
+        "../../packages/ui/hooks/use-mobile"
+      ],
+      "@/*": [
+        "./*"
+      ]
     }
   },
   "include": [
@@ -30,5 +48,7 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ]
 }

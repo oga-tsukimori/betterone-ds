@@ -2,9 +2,9 @@ import type { Preview } from "@storybook/nextjs-vite"
 import { Geist, Geist_Mono, Inter, Noto_Sans_Myanmar } from "next/font/google"
 import * as React from "react"
 
-import { ThemeProvider, useTheme } from "../components/theme-provider"
+import { ThemeProvider, useTheme } from "@/components/theme-provider"
 
-import "../app/globals.css"
+import "./storybook.css"
 
 const heading = Geist({ subsets: ["latin"], variable: "--font-heading" })
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans" })

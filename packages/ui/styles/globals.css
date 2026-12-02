@@ -2,6 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* Scan the design system itself for utility classes. */
+@source "../components";
+
 @custom-variant dark (&:is(.dark *));
 
 /* Tanker (display face, font-display), Designed by Ruosi Huang, Indian Type Foundry. License: public/fonts/tanker/LICENSE-FFL.txt */

@@ -10,7 +10,7 @@
   "files": ["bin", "README.md"],
   "engines": { "node": ">=18" },
   "keywords": ["design-system", "shadcn", "registry", "betterone", "cli"],
-  "repository": { "type": "git", "url": "git+https://github.com/oga-tsukimori/betterone-ds.git", "directory": "cli" },
+  "repository": { "type": "git", "url": "git+https://github.com/oga-tsukimori/betterone-ds.git", "directory": "packages/cli" },
   "homepage": "https://github.com/oga-tsukimori/betterone-ds",
   "license": "MIT"
 }

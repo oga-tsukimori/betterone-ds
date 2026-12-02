@@ -4,7 +4,7 @@ import { spawn } from "node:child_process"
 import { existsSync, readFileSync, writeFileSync } from "node:fs"
 import { join } from "node:path"
 
-const REGISTRY_BASE = process.env.BETTERONE_REGISTRY ?? "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/public/r"
+const REGISTRY_BASE = process.env.BETTERONE_REGISTRY ?? "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r"
 const NAMESPACE = "@betterone"
 const itemUrl = (name) => `${REGISTRY_BASE}/${name}.json`
 
