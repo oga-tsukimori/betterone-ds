@@ -304,231 +304,6 @@ function Arrows({ offsets }: { offsets: { x: number; y: number }[] }) {
   )
 }
 
-/* ------------------------------------------- interactive headline */
-
-type Sel = { x1: number; y1: number; x2: number; y2: number }
-const HEAD_CLASS =
-  "flex flex-wrap items-center justify-center gap-x-5 gap-y-6 font-display text-6xl leading-none uppercase md:text-8xl"
-
-function HeadLines({ betterRef }: { betterRef?: React.Ref<HTMLSpanElement> }) {
-  return (
-    <>
-      <span>Design a</span>
-      <span ref={betterRef}>Better One</span>
-    </>
-  )
-}
-
-function Cursor() {
-  return (
-    <svg width="40" height="34" viewBox="14 34 132 108" aria-hidden className="drop-shadow-[0_0_12px_color-mix(in_oklch,var(--brand-mint)_75%,transparent)]">
-      <path d="M40 58 L124 66 L92 120 Z" fill="#fff" stroke="#fff" strokeWidth="26" strokeLinejoin="round" />
-      <path d="M40 58 L124 66 L92 120 Z" fill="var(--brand-mint)" stroke="var(--brand-mint)" strokeWidth="10" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
-/**
- * "Design a Better One": the words are black/white by default. On load a cursor drags a
- * selection rectangle around "Better One" and the text inside turns green (plays once).
- * Afterwards the visitor can drag their own rectangle anywhere on the headline.
- */
-function InteractiveHeadline() {
-  const wrapRef = React.useRef<HTMLDivElement>(null)
-  const betterRef = React.useRef<HTMLSpanElement>(null)
-  const [sel, setSel] = React.useState<Sel | null>(null)
-  const [committed, setCommitted] = React.useState(false)
-  const [pop, setPop] = React.useState(0)
-  const [cursor, setCursor] = React.useState<{ x: number; y: number; mode: "hidden" | "auto" | "follow" | "rest" }>({
-    x: 0,
-    y: 0,
-    mode: "hidden",
-  })
-  const [size, setSize] = React.useState({ w: 0, h: 0 })
-  const dragging = React.useRef(false)
-  const autoRun = React.useRef(true)
-
-  React.useEffect(() => {
-    const el = wrapRef.current
-    if (!el) return
-    const ro = new ResizeObserver(() => setSize({ w: el.offsetWidth, h: el.offsetHeight }))
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
-
-  // ---- one-time intro: cursor flies in, drags a box around "Better One"
-  React.useEffect(() => {
-    const wrap = wrapRef.current
-    const better = betterRef.current
-    if (!wrap || !better) return
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    const target = () => {
-      const w = wrap.getBoundingClientRect()
-      const b = better.getBoundingClientRect()
-      return { x1: b.left - w.left - 14, y1: b.top - w.top - 8, x2: b.right - w.left + 14, y2: b.bottom - w.top + 8 }
-    }
-    if (reduce) {
-      const t = target()
-      setSel(t)
-      setCommitted(true)
-      setCursor({ x: t.x2 + 18, y: t.y2 + 22, mode: "rest" })
-      return
-    }
-    const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
-    let raf = 0
-    const timer = setTimeout(() => {
-      const t = target()
-      const from = { x: t.x1 - 140, y: t.y1 - 100 }
-      const t0 = performance.now()
-      const A = 650 // cursor flies to the first corner
-      const B = 1100 // drag to the opposite corner
-      const tick = (now: number) => {
-        if (!autoRun.current) return
-        const el = now - t0
-        if (el < A) {
-          const p = ease(el / A)
-          setCursor({ x: from.x + (t.x1 - from.x) * p, y: from.y + (t.y1 - from.y) * p, mode: "auto" })
-          raf = requestAnimationFrame(tick)
-        } else if (el < A + 120) {
-          setCursor({ x: t.x1, y: t.y1, mode: "auto" })
-          raf = requestAnimationFrame(tick)
-        } else if (el < A + 120 + B) {
-          const p = ease((el - A - 120) / B)
-          const x = t.x1 + (t.x2 - t.x1) * p
-          const y = t.y1 + (t.y2 - t.y1) * p
-          setSel({ x1: t.x1, y1: t.y1, x2: x, y2: y })
-          setCursor({ x, y, mode: "auto" })
-          raf = requestAnimationFrame(tick)
-        } else {
-          setSel(t)
-          setCommitted(true)
-          setPop((n) => n + 1)
-          setCursor({ x: t.x2 + 18, y: t.y2 + 22, mode: "rest" })
-        }
-      }
-      raf = requestAnimationFrame(tick)
-    }, 1500)
-    return () => {
-      clearTimeout(timer)
-      cancelAnimationFrame(raf)
-    }
-  }, [])
-
-  const local = (e: React.PointerEvent) => {
-    const r = wrapRef.current!.getBoundingClientRect()
-    return { x: e.clientX - r.left, y: e.clientY - r.top }
-  }
-
-  const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "touch" || e.button !== 0) return
-    autoRun.current = false
-    const { x, y } = local(e)
-    dragging.current = true
-    setCommitted(false)
-    setSel({ x1: x, y1: y, x2: x, y2: y })
-    setCursor({ x, y, mode: "follow" })
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId)
-    } catch {}
-  }
-  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType === "touch") return
-    const { x, y } = local(e)
-    if (cursor.mode !== "auto" || !autoRun.current) setCursor({ x, y, mode: "follow" })
-    if (dragging.current) setSel((s) => (s ? { ...s, x2: x, y2: y } : s))
-  }
-  const onUp = () => {
-    if (!dragging.current) return
-    dragging.current = false
-    setSel((s) => {
-      if (!s || Math.abs(s.x2 - s.x1) < 8 || Math.abs(s.y2 - s.y1) < 8) {
-        setCommitted(false)
-        return null
-      }
-      setCommitted(true)
-      setPop((n) => n + 1)
-      return s
-    })
-  }
-  const onLeave = () => {
-    if (dragging.current) return
-    setCursor((c) => (sel ? { x: Math.max(sel.x1, sel.x2) + 18, y: Math.max(sel.y1, sel.y2) + 22, mode: "rest" } : { ...c, mode: "hidden" }))
-  }
-
-  const box = sel && {
-    l: Math.min(sel.x1, sel.x2),
-    t: Math.min(sel.y1, sel.y2),
-    r: Math.max(sel.x1, sel.x2),
-    b: Math.max(sel.y1, sel.y2),
-  }
-  const W = size.w
-  const H = size.h
-  const clip = box
-    ? `inset(${Math.max(0, box.t)}px ${Math.max(0, W - box.r)}px ${Math.max(0, H - box.b)}px ${Math.max(0, box.l)}px)`
-    : "inset(100% 0 0 0)"
-
-  return (
-    <div
-      ref={wrapRef}
-      className="bo-fade-up relative mx-auto mt-8 w-fit max-w-full touch-pan-y select-none [@media(pointer:fine)]:cursor-none"
-      style={{ animationDelay: "0.08s" }}
-      onPointerDown={onDown}
-      onPointerMove={onMove}
-      onPointerUp={onUp}
-      onPointerCancel={onUp}
-      onPointerLeave={onLeave}
-    >
-      <h1 className={cn(HEAD_CLASS, "text-foreground")}>
-        <HeadLines betterRef={betterRef} />
-      </h1>
-
-      {box && (
-        <div
-          className="pointer-events-none absolute z-10 border-2 border-dashed border-primary/70 bg-primary/10 dark:border-white/45 dark:bg-[var(--brand-mint)]/10"
-          style={{ left: box.l, top: box.t, width: box.r - box.l, height: box.b - box.t }}
-        />
-      )}
-
-      {/* green copy, only visible inside the selection */}
-      <div
-        aria-hidden
-        className={cn(HEAD_CLASS, "pointer-events-none absolute inset-0 z-20 text-primary dark:text-[var(--brand-mint)]")}
-        style={{ clipPath: clip }}
-      >
-        <HeadLines />
-      </div>
-
-      {box && committed &&
-        [
-          [box.l, box.t],
-          [box.r, box.t],
-          [box.l, box.b],
-          [box.r, box.b],
-        ].map(([x, y], i) => (
-          <span
-            key={`${pop}-${i}`}
-            className="bo-pop pointer-events-none absolute z-30 -ml-1.5 -mt-1.5 size-3 bg-primary dark:bg-[var(--brand-mint)]"
-            style={{ left: x, top: y, animationDelay: `${i * 70}ms` }}
-          />
-        ))}
-
-      {cursor.mode !== "hidden" && (
-        <div
-          className="pointer-events-none absolute top-0 left-0 z-40"
-          style={{
-            transform: `translate(${cursor.x - 6}px, ${cursor.y - 4}px)`,
-            transition: cursor.mode === "rest" ? "transform .6s cubic-bezier(.16,1,.3,1)" : "none",
-          }}
-        >
-          <div className={cursor.mode === "rest" ? "bo-cursor-idle" : ""}>
-            <Cursor />
-          </div>
-        </div>
-      )}
-    </div>
-  )
-}
-
 /* --------------------------------------------------------------- hero */
 
 export function Hero() {
@@ -599,13 +374,18 @@ export function Hero() {
         <div className="bo-fade-up inline-flex items-center gap-2 rounded-full border bg-background/80 py-1 pr-3 pl-1 text-sm backdrop-blur">
           <span className="rounded-full bg-foreground px-2 py-0.5 text-xs font-semibold text-background">v1.0</span>
         </div>
-        <InteractiveHeadline />
+        <h1
+          className="bo-fade-up mx-auto mt-8 max-w-4xl font-display text-5xl leading-[1.05] text-balance sm:text-6xl md:text-7xl"
+          style={{ animationDelay: "0.08s" }}
+        >
+          Built for today. Designed for what’s next.
+        </h1>
         <p
           className="bo-fade-up mx-auto mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground text-balance md:text-lg"
           style={{ animationDelay: "0.16s" }}
         >
-          BetterOne is the design system behind POS, Inventory and Store — tokens, components and ready screens
-          in Light and Dark, ready to search and copy.
+          BetterOne brings together design tokens, reusable components, and scalable UI patterns for products
+          across industries.
         </p>
       </div>
 
