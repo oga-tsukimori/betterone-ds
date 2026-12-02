@@ -126,8 +126,8 @@ function SectionHead({ eyebrow, title, sub }: { eyebrow: string; title: string; 
 
 /* ------------------------------------------------ trust / marquee row */
 
-export function Marquee() {
-  const items = [
+export function Marquee({
+  items = [
     "Atoms",
     "Molecules",
     "Organisms",
@@ -138,7 +138,8 @@ export function Marquee() {
     "Tanker + Inter",
     "44px touch targets",
     "Figma variables",
-  ]
+  ],
+}: { items?: string[] } = {}) {
   return (
     <Reveal>
     <div className="overflow-hidden border-y bg-foreground py-3 text-background" aria-hidden>
@@ -187,7 +188,11 @@ const PRODUCTS = [
   },
 ]
 
-export function Products() {
+export function Products({
+  eyebrow = "Three products",
+  title = "One system, three real products",
+  sub = "Every screen below is assembled only from BetterOne components and semantic tokens.",
+}: { eyebrow?: string; title?: string; sub?: string } = {}) {
   const [i, setI] = React.useState(0)
   const p = PRODUCTS[i]
   const [tilt, setTilt] = React.useState({ x: 0, y: 0 })
@@ -196,9 +201,9 @@ export function Products() {
   return (
     <section id="products" className="mx-auto max-w-7xl px-5 py-24">
       <SectionHead
-        eyebrow="Three products"
-        title="One system, three real products"
-        sub="Every screen below is assembled only from BetterOne components and semantic tokens."
+        eyebrow={eyebrow}
+        title={title}
+        sub={sub}
       />
       <Reveal className="mt-10 flex justify-center" delay={100}>
         <div role="tablist" className="relative flex rounded-full border bg-muted p-1">
@@ -383,7 +388,7 @@ const START = [
   { tag: "Playground", title: "Compose your own screens", href: "/docs", pill: "border-primary/60 bg-primary/10 text-primary", Art: PlaygroundArt },
 ]
 
-export function GetStarted() {
+export function GetStarted({ title = "Need help getting started?" }: { title?: string } = {}) {
   const scroller = React.useRef<HTMLDivElement>(null)
   const [edge, setEdge] = React.useState({ start: true, end: false })
   const update = React.useCallback(() => {
@@ -405,7 +410,7 @@ export function GetStarted() {
     <section className="bg-muted/40 py-24">
       <div className="mx-auto max-w-7xl px-5">
         <Reveal>
-          <h2 className="font-display text-4xl text-balance md:text-6xl"><Words text="Need help getting started?" /></h2>
+          <h2 className="font-display text-4xl text-balance md:text-6xl"><Words text={title} /></h2>
         </Reveal>
         <div
           ref={scroller}
@@ -450,7 +455,21 @@ export function GetStarted() {
 
 /* ------------------------------------------------------------- CTA */
 
-export function Cta() {
+export function Cta({
+  titleBefore = "Make it",
+  highlight = "better",
+  titleAfter = ", once.",
+  description = "Start with the tokens, copy a component, ship a screen.",
+  primaryLabel = "Get started",
+  secondaryLabel = "Open playground",
+}: {
+  titleBefore?: string
+  highlight?: string
+  titleAfter?: string
+  description?: string
+  primaryLabel?: string
+  secondaryLabel?: string
+} = {}) {
   return (
     <section className="px-5 py-24">
       <Reveal>
@@ -458,17 +477,17 @@ export function Cta() {
           <div className="bo-grid-bg absolute inset-0 opacity-20" />
           <div className="bo-breathe absolute -top-20 left-1/2 size-72 rounded-full bg-[var(--brand-mint)] opacity-30 blur-3xl" />
           <div className="relative">
-            <h2 className="font-display text-4xl font-bold tracking-tight text-balance md:text-6xl"> Make it <span className="text-[var(--brand-mint)]">better</span>, once.
+            <h2 className="font-display text-4xl font-bold tracking-tight text-balance md:text-6xl">{titleBefore} <span className="text-[var(--brand-mint)]">{highlight}</span>{titleAfter}
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-white/70">
-              Start with the tokens, copy a component, ship a screen.
+              {description}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <LinkButton href="/docs" size="lg" className="bo-shine bg-primary text-primary-foreground hover:bg-primary-hover">
-                Get started <ArrowRight weight="bold" />
+                {primaryLabel} <ArrowRight weight="bold" />
               </LinkButton>
               <LinkButton href="/docs" size="lg" variant="outline" className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white">
-                Open playground
+                {secondaryLabel}
               </LinkButton>
             </div>
           </div>
@@ -480,13 +499,15 @@ export function Cta() {
 
 /* ----------------------------------------------------------- footer */
 
-export function Footer() {
+export function Footer({
+  tagline = "BetterOne design system · Luma · Mist · Green · Tanker + Inter · Phosphor",
+}: { tagline?: string } = {}) {
   return (
     <footer className="border-t">
       <Reveal className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row">
         <Brand />
         <p className="text-sm text-muted-foreground">
-          BetterOne design system · Luma · Mist · Green · Tanker + Inter · Phosphor
+          {tagline}
         </p>
       </Reveal>
     </footer>
