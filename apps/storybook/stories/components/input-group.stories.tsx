@@ -20,4 +20,5 @@ export const Default: Story = {
           <InputGroupAddon>Ks</InputGroupAddon><InputGroupInput aria-label="Price" placeholder="0" />
         </InputGroup>
   ),
+  args: { isDisabled: false, isReadOnly: false, isInvalid: false, children: "" },
 }
