@@ -18,6 +18,13 @@ const meta = {
     allowsEmptyCollection: { control: "boolean" },
     menuTrigger: { control: "inline-radio", options: ["focus", "input", "manual"] },
     defaultInputValue: { control: "text" },
+    // Event handlers; they log to the Actions tab.
+    onSelectionChange: { control: false },
+    onInputChange: { control: false },
+    onOpenChange: { control: false },
+    onFocus: { control: false },
+    onBlur: { control: false },
+    onFocusChange: { control: false },
   },
 } satisfies Meta<ComponentProps<typeof Combobox>>
 export default meta

@@ -40,8 +40,7 @@ const preview: Preview = {
   parameters: {
     layout: "centered",
     nextjs: { appDirectory: true },
-    controls: { matchers: { color: /(background|color)$/i, date: /Date$/i } },
-    options: { storySort: { order: ["Foundations", "Forms & Inputs", "Display & Data", "Navigation", "Overlay & Feedback", "Chat", "Layout"] } },
+    controls: { matchers: { color: /(background|color)$/i, date: /Date$/ } },
   },
   globalTypes: {
     theme: {
@@ -61,15 +60,19 @@ const preview: Preview = {
   // React nodes and "value or function" props are shown as text inputs. Storybook's default is an
   // object editor, which hands the component a plain object that React cannot render.
   argTypesEnhancers: [
-    ({ argTypes }) =>
-      Object.fromEntries(
-        Object.entries(argTypes).map(([name, argType]) => {
-          const type = String((argType.type as { value?: unknown } | undefined)?.value ?? "")
-          return /ReactNode|ReactElement|ChildrenOrFunction|ClassNameOrFunction|StyleOrFunction/.test(type)
-            ? [name, { ...argType, control: { type: "text" } }]
-            : [name, argType]
-        })
-      ),
+    ({ argTypes }) => {
+      const entries = Object.entries(argTypes).map(([name, argType]) => {
+        const type = String((argType.type as { value?: unknown } | undefined)?.value ?? "")
+        return /ReactNode|ReactElement|ChildrenOrFunction|ClassNameOrFunction|StyleOrFunction/.test(type)
+          ? ([name, { ...argType, control: { type: "text" } }] as const)
+          : ([name, argType] as const)
+      })
+      // Order: the component's own props first (variant, size, isDisabled...), then plain DOM and ARIA
+      // attributes, then event handlers, so the design system props are at the top of Controls.
+      const lead = ["variant", "size", "orientation", "side", "placement", "isDisabled", "isReadOnly", "isRequired", "isInvalid", "isSelected", "isIndeterminate", "isOpen", "defaultOpen", "children"]
+      const rank = (name: string) => (lead.includes(name) ? -1 : /^on[A-Z]/.test(name) ? 2 : /^(aria-|data-)|^(form|slot|style|suppressHydrationWarning|autoFocus|dir|hidden|id|lang|translate|inert|className)$/.test(name) ? 1 : 0)
+      return Object.fromEntries(entries.sort((a, b) => rank(a[0]) - rank(b[0]) || (lead.includes(a[0]) ? lead.indexOf(a[0]) - lead.indexOf(b[0]) : 0)))
+    },
   ],
   // Every on* prop (onPress, onChange, onOpenChange...) logs to the Actions tab.
   argsEnhancers: [
