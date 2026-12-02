@@ -13,16 +13,8 @@ const config: StorybookConfig = {
       exclude: ["**/*.stories.tsx"],
       shouldExtractLiteralValuesFromEnum: true,
       shouldRemoveUndefinedFromOptional: true,
-      // Keep the props a designer would actually change; hide the DOM, ARIA and event plumbing.
-      propFilter: (prop) => {
-        if (/^(aria-|data-)/.test(prop.name)) return false
-        const file = prop.parent?.fileName ?? ""
-        if (/@types\/react\//.test(file)) return ["className", "id", "dir", "lang", "title", "hidden"].includes(prop.name)
-        if (/@react-types\/shared\/src\/(dom|events)\.d\.ts/.test(file)) return ["onPress", "id"].includes(prop.name)
-        if (/react-aria-components\/dist\/types\/src\/utils\.d\.ts/.test(file)) return prop.name === "children"
-        if (/react-aria\/dist\/types\/src\/link\//.test(file)) return false
-        return true
-      },
+      // Show every prop of the component, including inherited React Aria props and event handlers.
+      propFilter: () => true,
     },
   },
   staticDirs: ["../../docs/public"],

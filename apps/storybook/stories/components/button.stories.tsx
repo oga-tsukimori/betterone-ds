@@ -9,6 +9,7 @@ const meta = {
   component: Button,
   tags: ["autodocs"],
   args: { children: "Button" },
+  argTypes: { children: { control: "text", description: "Button label" } },
 } satisfies Meta<typeof Button>
 export default meta
 

@@ -1,6 +1,7 @@
 import type { Preview } from "@storybook/nextjs-vite"
 import { Geist, Geist_Mono, Inter, Noto_Sans_Myanmar } from "next/font/google"
 import * as React from "react"
+import { fn } from "storybook/test"
 
 import { ThemeProvider, useTheme } from "@/components/theme-provider"
 
@@ -57,6 +58,29 @@ const preview: Preview = {
     },
   },
   initialGlobals: { theme: "light", lang: "en", density: "default" },
+  // React nodes and "value or function" props are shown as text inputs. Storybook's default is an
+  // object editor, which hands the component a plain object that React cannot render.
+  argTypesEnhancers: [
+    ({ argTypes }) =>
+      Object.fromEntries(
+        Object.entries(argTypes).map(([name, argType]) => {
+          const type = String((argType.type as { value?: unknown } | undefined)?.value ?? "")
+          return /ReactNode|ReactElement|ChildrenOrFunction|ClassNameOrFunction|StyleOrFunction/.test(type)
+            ? [name, { ...argType, control: { type: "text" } }]
+            : [name, argType]
+        })
+      ),
+  ],
+  // Every on* prop (onPress, onChange, onOpenChange...) logs to the Actions tab.
+  argsEnhancers: [
+    ({ argTypes, initialArgs }) => {
+      const actions: Record<string, unknown> = {}
+      for (const name of Object.keys(argTypes)) {
+        if (/^on[A-Z]/.test(name) && initialArgs[name] === undefined) actions[name] = fn().mockName(name)
+      }
+      return { ...initialArgs, ...actions }
+    },
+  ],
   decorators: [
     (Story, { globals }) => (
       <ThemeProvider>

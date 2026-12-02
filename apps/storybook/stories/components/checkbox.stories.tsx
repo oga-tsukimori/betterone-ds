@@ -17,6 +17,6 @@ type Story = StoryObj<ComponentProps<typeof Checkbox>>
 
 export const Default: Story = {
   render: (args) => (
-    <Checkbox {...args}>Accept terms</Checkbox>
+    <div className="flex items-center gap-2"><Checkbox id="terms" aria-label="Accept terms" {...args} /><Label htmlFor="terms">Accept terms</Label></div>
   ),
 }
