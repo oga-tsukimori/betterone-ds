@@ -19,7 +19,7 @@ const myanmar = Noto_Sans_Myanmar({
 const fontClasses = [heading, sans, mono, myanmar].map((f) => f.variable)
 
 // Theme and language live on <html>, so portals (dialogs, popovers) follow them too.
-function Root({ theme, lang, children }: { theme: "light" | "dark"; lang: string; children: React.ReactNode }) {
+function Root({ theme, lang, density, children }: { theme: "light" | "dark"; lang: string; density: string; children: React.ReactNode }) {
   const { setTheme } = useTheme()
   React.useEffect(() => setTheme(theme), [theme, setTheme])
   React.useEffect(() => {
@@ -27,6 +27,11 @@ function Root({ theme, lang, children }: { theme: "light" | "dark"; lang: string
     root.classList.add("antialiased", "font-sans", ...fontClasses.flatMap((c) => c.split(" ")))
     root.lang = lang
   }, [lang])
+  React.useEffect(() => {
+    const root = document.documentElement
+    if (density === "default") root.removeAttribute("data-density")
+    else root.setAttribute("data-density", density)
+  }, [density])
   return <>{children}</>
 }
 
@@ -46,12 +51,16 @@ const preview: Preview = {
       description: "Language",
       toolbar: { title: "Language", icon: "globe", items: [{ value: "en", title: "English" }, { value: "my", title: "မြန်မာ" }], dynamicTitle: true },
     },
+    density: {
+      description: "Density",
+      toolbar: { title: "Density", icon: "component", items: [{ value: "compact", title: "Compact" }, { value: "default", title: "Default (by width)" }, { value: "touch", title: "Touch" }], dynamicTitle: true },
+    },
   },
-  initialGlobals: { theme: "light", lang: "en" },
+  initialGlobals: { theme: "light", lang: "en", density: "default" },
   decorators: [
     (Story, { globals }) => (
       <ThemeProvider>
-        <Root theme={globals.theme} lang={globals.lang}>
+        <Root theme={globals.theme} lang={globals.lang} density={globals.density}>
           <Story />
         </Root>
       </ThemeProvider>

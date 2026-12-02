@@ -158,7 +158,10 @@
       "--z-overlay": "40",
       "--z-modal": "50",
       "--z-popover": "60",
-      "--z-toast": "70"
+      "--z-toast": "70",
+      "--size-check": "16px",
+      "--size-menu-item": "32px",
+      "--size-row": "48px"
     },
     "@media (max-width: 79.99rem)": {
       ":root": {
@@ -178,6 +181,22 @@
         "--layout-margin": "16px",
         "--layout-frame-width": "375px"
       }
+    },
+    ":root[data-density=\"compact\"], [data-density=\"compact\"]": {
+      "--size-control-sm": "28px",
+      "--size-control-md": "32px",
+      "--size-control-lg": "36px",
+      "--size-check": "16px",
+      "--size-menu-item": "28px",
+      "--size-row": "36px"
+    },
+    ":root[data-density=\"touch\"], [data-density=\"touch\"]": {
+      "--size-control-sm": "40px",
+      "--size-control-md": "44px",
+      "--size-control-lg": "48px",
+      "--size-check": "20px",
+      "--size-menu-item": "44px",
+      "--size-row": "56px"
     },
     "@layer base": {
       ":lang(my)": {
