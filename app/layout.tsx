@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono, Inter } from "next/font/google"
+import { Geist, Geist_Mono, Inter, Noto_Sans_Myanmar } from "next/font/google"
 
 import "./globals.css"
 import { SmoothScroll } from "@/components/smooth-scroll"
@@ -9,6 +9,12 @@ import { cn } from "@/lib/utils"
 const geistHeading = Geist({ subsets: ["latin"], variable: "--font-heading" })
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
 const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
+const fontMyanmar = Noto_Sans_Myanmar({
+  subsets: ["myanmar"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-noto-myanmar",
+  preload: false,
+})
 
 const siteUrl = "https://design.betterone.work"
 const siteName = "BetterOne Design System"
@@ -85,7 +91,8 @@ export default function RootLayout({
         fontMono.variable,
         "font-sans",
         inter.variable,
-        geistHeading.variable
+        geistHeading.variable,
+        fontMyanmar.variable
       )}
     >
       <head>

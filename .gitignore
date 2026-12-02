@@ -40,3 +40,7 @@ next-env.d.ts
 
 betterone/
 betterone.zip
+
+# storybook
+storybook-static/
+*storybook.log
