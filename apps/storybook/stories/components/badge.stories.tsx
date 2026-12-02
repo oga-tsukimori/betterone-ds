@@ -7,6 +7,16 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+export const Playground: StoryObj = {
+  args: { children: "Badge", variant: "default" },
+  argTypes: {
+    children: { control: "text" },
+    variant: { control: "select", options: ["default", "secondary", "destructive", "success", "warning", "info", "outline", "ghost", "link"] },
+  },
+  render: (args) => <Badge {...args} />,
+}
+
+
 export const Variants: Story = {
   render: () => (
     <div className="flex gap-2">

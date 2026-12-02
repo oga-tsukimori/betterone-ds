@@ -7,6 +7,22 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+export const Playground: StoryObj<{ variant: "default" | "destructive" | "success" | "warning" | "info"; title: string; description: string }> = {
+  args: { variant: "default", title: "Heads up", description: "You can change this alert from the Controls panel." },
+  argTypes: {
+    variant: { control: "select", options: ["default", "destructive", "success", "warning", "info"] },
+    title: { control: "text" },
+    description: { control: "text" },
+  },
+  render: ({ title, description, ...args }) => (
+    <Alert {...args} className="w-96">
+      <AlertTitle>{title}</AlertTitle>
+      <AlertDescription>{description}</AlertDescription>
+    </Alert>
+  ),
+}
+
+
 export const Variants: Story = {
   render: () => (
     <div className="grid w-96 gap-3">

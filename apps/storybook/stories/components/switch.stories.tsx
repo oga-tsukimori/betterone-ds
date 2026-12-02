@@ -7,6 +7,17 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+export const Playground: StoryObj = {
+  args: { children: "Notifications", size: "default", isDisabled: false, isSelected: undefined },
+  argTypes: {
+    children: { control: "text" },
+    size: { control: "select", options: ["default", "sm"] },
+    isDisabled: { control: "boolean" },
+  },
+  render: (args) => <Switch {...args} />,
+}
+
+
 export const Default: Story = {
   render: () => (
     <div className="flex gap-4">

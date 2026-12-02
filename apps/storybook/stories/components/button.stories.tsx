@@ -8,6 +8,18 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+export const Playground: StoryObj = {
+  args: { children: "Button", variant: "default", size: "default", isDisabled: false },
+  argTypes: {
+    children: { control: "text" },
+    variant: { control: "select", options: ["default", "secondary", "outline", "ghost", "destructive", "link"] },
+    size: { control: "select", options: ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"] },
+    isDisabled: { control: "boolean" },
+  },
+  render: (args) => <Button {...args} />,
+}
+
+
 export const Variants: Story = {
   render: () => (
     <div className="flex flex-wrap gap-3">

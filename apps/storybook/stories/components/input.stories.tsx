@@ -8,6 +8,18 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+export const Playground: StoryObj = {
+  args: { placeholder: "Type here", type: "text", disabled: false },
+  argTypes: {
+    placeholder: { control: "text" },
+    type: { control: "select", options: ["text", "email", "password", "number", "search", "tel", "url"] },
+    disabled: { control: "boolean" },
+    "aria-invalid": { control: "boolean" },
+  },
+  render: (args) => <div className="w-72"><Input aria-label="Playground input" {...args} /></div>,
+}
+
+
 export const Default: Story = {
   render: () => (
     <div className="grid w-80 gap-4">

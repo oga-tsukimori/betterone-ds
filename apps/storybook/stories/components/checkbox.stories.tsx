@@ -8,6 +8,18 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
+export const Playground: StoryObj = {
+  args: { children: "Accept terms", isDisabled: false, isInvalid: false, isIndeterminate: false },
+  argTypes: {
+    children: { control: "text" },
+    isDisabled: { control: "boolean" },
+    isInvalid: { control: "boolean" },
+    isIndeterminate: { control: "boolean" },
+  },
+  render: (args) => <Checkbox {...args} />,
+}
+
+
 export const Default: Story = {
   render: () => (
     <div className="grid gap-3">
