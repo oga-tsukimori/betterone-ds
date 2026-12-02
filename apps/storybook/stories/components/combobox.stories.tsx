@@ -1,36 +1,37 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { ComponentProps } from "react"
 
-// Controls are free-form here, so the args are loosely typed.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type PlaygroundArgs = Record<string, any>
 
 import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList } from "@/components/ui/combobox"
 
-const meta = { title: "Forms & Inputs/Combobox" } satisfies Meta
+const meta = {
+  title: "Forms & Inputs/Combobox",
+  component: Combobox,
+  tags: ["autodocs"],
+  // Combobox is a re-export of the React Aria ComboBox, so its props are listed here by hand.
+  argTypes: {
+    isDisabled: { control: "boolean" },
+    isReadOnly: { control: "boolean" },
+    isRequired: { control: "boolean" },
+    isInvalid: { control: "boolean" },
+    allowsCustomValue: { control: "boolean" },
+    allowsEmptyCollection: { control: "boolean" },
+    menuTrigger: { control: "inline-radio", options: ["focus", "input", "manual"] },
+    defaultInputValue: { control: "text" },
+  },
+} satisfies Meta<ComponentProps<typeof Combobox>>
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<ComponentProps<typeof Combobox>>
 
-export const Playground: StoryObj = {
-  args: { placeholder: "Search products", items: "Coffee, Tea, Juice, Milk", isDisabled: false },
-  argTypes: { placeholder: { control: "text" }, items: { control: "text", description: "Comma separated options" }, isDisabled: { control: "boolean" } },
-  render: ({ placeholder, items, isDisabled }: PlaygroundArgs) => (
-    <Combobox aria-label="Product" className="w-56" isDisabled={isDisabled}>
-      <ComboboxInput placeholder={placeholder} />
-      <ComboboxContent><ComboboxList>
-        {String(items).split(",").map((i) => i.trim()).filter(Boolean).map((i) => <ComboboxItem key={i} id={i.toLowerCase()}>{i}</ComboboxItem>)}
-      </ComboboxList></ComboboxContent>
-    </Combobox>
-  ),
-}
 
 export const Default: Story = {
-  render: () => (
-    <Combobox aria-label="Product" className="w-56">
-      <ComboboxInput placeholder="Search products" />
-      <ComboboxContent><ComboboxList>
-        <ComboboxItem id="coffee">Coffee</ComboboxItem><ComboboxItem id="tea">Tea</ComboboxItem><ComboboxItem id="juice">Juice</ComboboxItem>
-      </ComboboxList></ComboboxContent>
-    </Combobox>
+  render: (args) => (
+    <Combobox {...args} aria-label="Product" className="w-56">
+          <ComboboxInput placeholder="Search products" />
+          <ComboboxContent><ComboboxList>
+            <ComboboxItem id="coffee">Coffee</ComboboxItem><ComboboxItem id="tea">Tea</ComboboxItem><ComboboxItem id="juice">Juice</ComboboxItem>
+          </ComboboxList></ComboboxContent>
+        </Combobox>
   ),
 }

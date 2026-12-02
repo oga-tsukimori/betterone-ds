@@ -1,29 +1,31 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { ComponentProps } from "react"
 
-// Controls are free-form here, so the args are loosely typed.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type PlaygroundArgs = Record<string, any>
 
-import { SeparatorDemo } from "@/components/docs/demos"
 import { Separator } from "@/components/ui/separator"
 
-const meta = { title: "Display & Data/Separator" } satisfies Meta
+const meta = {
+  title: "Display & Data/Separator",
+  component: Separator,
+  tags: ["autodocs"],
+} satisfies Meta<typeof Separator>
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<ComponentProps<typeof Separator>>
 
-export const Playground: StoryObj = {
-  args: { orientation: "horizontal" },
-  argTypes: { orientation: { control: "inline-radio", options: ["horizontal", "vertical"] } },
-  render: ({ orientation }: PlaygroundArgs) => (
-    <div className={orientation === "vertical" ? "flex h-10 items-center gap-3 text-sm" : "flex w-72 flex-col gap-3 text-sm"}>
-      <span>One</span><Separator orientation={orientation} /><span>Two</span>
-    </div>
-  ),
-}
 
 export const Default: Story = {
-  render: () => (
-    <SeparatorDemo />
+  render: (args) => (
+    <div className="flex w-full max-w-sm flex-col gap-3 text-sm">
+          <div className="font-medium">BetterOne</div>
+          <Separator {...args} />
+          <div className="flex h-5 items-center gap-3">
+            <span>Docs</span>
+            <Separator orientation="vertical" />
+            <span>Components</span>
+            <Separator orientation="vertical" />
+            <span>Playground</span>
+          </div>
+        </div>
   ),
 }

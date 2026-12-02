@@ -1,36 +1,33 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { ComponentProps } from "react"
 
-// Controls are free-form here, so the args are loosely typed.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type PlaygroundArgs = Record<string, any>
 
-import { CarouselDemo } from "@/components/docs/demos"
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel"
 
-const meta = { title: "Display & Data/Carousel" } satisfies Meta
+const meta = {
+  title: "Display & Data/Carousel",
+  component: Carousel,
+  tags: ["autodocs"],
+} satisfies Meta<typeof Carousel>
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<ComponentProps<typeof Carousel>>
 
-export const Playground: StoryObj = {
-  args: { orientation: "horizontal", slides: 4 },
-  argTypes: { orientation: { control: "inline-radio", options: ["horizontal", "vertical"] }, slides: { control: { type: "range", min: 2, max: 8, step: 1 } } },
-  render: ({ orientation, slides }: PlaygroundArgs) => (
-    <div className="w-64 px-10 py-10">
-      <Carousel key={orientation} orientation={orientation}>
-        <CarouselContent className={orientation === "vertical" ? "h-48" : undefined}>
-          {Array.from({ length: slides }, (_, i) => (
-            <CarouselItem key={i}><div className="flex aspect-square items-center justify-center rounded-lg border bg-muted text-3xl font-semibold">{i + 1}</div></CarouselItem>
-          ))}
-        </CarouselContent>
-        <CarouselPrevious /><CarouselNext />
-      </Carousel>
-    </div>
-  ),
-}
 
 export const Default: Story = {
-  render: () => (
-    <CarouselDemo />
+  render: (args) => (
+    <div className="w-full max-w-xs px-10">
+          <Carousel {...args}>
+            <CarouselContent>
+              {[1, 2, 3].map((n) => (
+                <CarouselItem key={n}>
+                  <div className="flex aspect-square items-center justify-center rounded-lg border bg-muted text-3xl font-semibold">{n}</div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
+          </Carousel>
+        </div>
   ),
 }

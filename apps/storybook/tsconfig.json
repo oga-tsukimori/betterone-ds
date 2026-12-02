@@ -42,6 +42,8 @@
   "include": [
     "**/*.ts",
     "**/*.tsx",
+    "../../packages/ui/components/**/*.tsx",
+    "../../packages/ui/lib/**/*.ts",
     ".storybook/**/*.ts",
     ".storybook/**/*.tsx"
   ],

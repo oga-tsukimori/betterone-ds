@@ -1,34 +1,38 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { ComponentProps } from "react"
 
-// Controls are free-form here, so the args are loosely typed.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type PlaygroundArgs = Record<string, any>
 
-import { MenubarDemo } from "@/components/docs/demos"
 import { Menubar, MenubarContent, MenubarItem, MenubarMenu, MenubarSeparator, MenubarTrigger } from "@/components/ui/menubar"
 
-const meta = { title: "Navigation/Menubar" } satisfies Meta
+const meta = {
+  title: "Navigation/Menubar",
+  component: Menubar,
+  tags: ["autodocs"],
+} satisfies Meta<typeof Menubar>
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<ComponentProps<typeof Menubar>>
 
-export const Playground: StoryObj = {
-  args: { menus: "File, Edit, View", items: "New order, Print receipt, Close shift" },
-  argTypes: { menus: { control: "text", description: "Comma separated menu names" }, items: { control: "text", description: "Comma separated items shown in every menu" } },
-  render: ({ menus, items }: PlaygroundArgs) => (
-    <Menubar>
-      {String(menus).split(",").map((x) => x.trim()).filter(Boolean).map((m) => (
-        <MenubarMenu key={m}>
-          <MenubarTrigger>{m}</MenubarTrigger>
-          <MenubarContent aria-label={m}>{String(items).split(",").map((x) => x.trim()).filter(Boolean).map((i) => <MenubarItem key={i} id={i}>{i}</MenubarItem>)}<MenubarSeparator /><MenubarItem id="more">More…</MenubarItem></MenubarContent>
-        </MenubarMenu>
-      ))}
-    </Menubar>
-  ),
-}
 
 export const Default: Story = {
-  render: () => (
-    <MenubarDemo />
+  render: (args) => (
+    <Menubar {...args}>
+          <MenubarMenu>
+            <MenubarTrigger>File</MenubarTrigger>
+            <MenubarContent aria-label="File">
+              <MenubarItem id="new">New order</MenubarItem>
+              <MenubarItem id="print">Print receipt</MenubarItem>
+              <MenubarSeparator />
+              <MenubarItem id="close">Close shift</MenubarItem>
+            </MenubarContent>
+          </MenubarMenu>
+          <MenubarMenu>
+            <MenubarTrigger>View</MenubarTrigger>
+            <MenubarContent aria-label="View">
+              <MenubarItem id="grid">Grid</MenubarItem>
+              <MenubarItem id="list">List</MenubarItem>
+            </MenubarContent>
+          </MenubarMenu>
+        </Menubar>
   ),
 }

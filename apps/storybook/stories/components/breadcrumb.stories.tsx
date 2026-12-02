@@ -1,36 +1,27 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { ComponentProps } from "react"
 
-// Controls are free-form here, so the args are loosely typed.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type PlaygroundArgs = Record<string, any>
 
-import { BreadcrumbDemo } from "@/components/docs/demos"
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from "@/components/ui/breadcrumb"
 
-const meta = { title: "Navigation/Breadcrumb" } satisfies Meta
+const meta = {
+  title: "Navigation/Breadcrumb",
+  component: Breadcrumb,
+  tags: ["autodocs"],
+} satisfies Meta<typeof Breadcrumb>
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<ComponentProps<typeof Breadcrumb>>
 
-export const Playground: StoryObj = {
-  args: { trail: "Docs, Components, Breadcrumb" },
-  argTypes: { trail: { control: "text", description: "Comma separated, last one is the current page" } },
-  render: ({ trail }: PlaygroundArgs) => {
-    const parts = String(trail).split(",").map((x) => x.trim()).filter(Boolean)
-    return (
-      <Breadcrumb>
-        <BreadcrumbList>
-          {parts.map((p, i) => (
-            <BreadcrumbItem key={p}>{i === parts.length - 1 ? <BreadcrumbPage>{p}</BreadcrumbPage> : <BreadcrumbLink href="#">{p}</BreadcrumbLink>}</BreadcrumbItem>
-          ))}
-        </BreadcrumbList>
-      </Breadcrumb>
-    )
-  },
-}
 
 export const Default: Story = {
-  render: () => (
-    <BreadcrumbDemo />
+  render: (args) => (
+    <Breadcrumb {...args}>
+          <BreadcrumbList>
+            <BreadcrumbItem><BreadcrumbLink href="/docs">Docs</BreadcrumbLink></BreadcrumbItem>
+            <BreadcrumbItem><BreadcrumbLink href="/docs/buttons">Components</BreadcrumbLink></BreadcrumbItem>
+            <BreadcrumbItem><BreadcrumbPage>Breadcrumb</BreadcrumbPage></BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
   ),
 }

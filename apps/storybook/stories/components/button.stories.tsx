@@ -1,24 +1,21 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { ComponentProps } from "react"
 
 import { Button } from "@/components/ui/button"
 import { Plus } from "@phosphor-icons/react"
 
-const meta = { title: "Forms & Inputs/Button" } satisfies Meta
+const meta = {
+  title: "Forms & Inputs/Button",
+  component: Button,
+  tags: ["autodocs"],
+  args: { children: "Button" },
+} satisfies Meta<typeof Button>
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<ComponentProps<typeof Button>>
 
-export const Playground: StoryObj = {
-  args: { children: "Button", variant: "default", size: "default", isDisabled: false },
-  argTypes: {
-    children: { control: "text" },
-    variant: { control: "select", options: ["default", "secondary", "outline", "ghost", "destructive", "link"] },
-    size: { control: "select", options: ["default", "xs", "sm", "lg", "icon", "icon-xs", "icon-sm", "icon-lg"] },
-    isDisabled: { control: "boolean" },
-  },
-  render: (args) => <Button {...args} />,
-}
 
+export const Default: Story = {}
 
 export const Variants: Story = {
   render: () => (

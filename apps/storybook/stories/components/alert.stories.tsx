@@ -1,11 +1,22 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { ComponentProps } from "react"
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 
-const meta = { title: "Overlay & Feedback/Alert" } satisfies Meta
+const meta = {
+  title: "Overlay & Feedback/Alert",
+  component: Alert,
+  tags: ["autodocs"],
+} satisfies Meta<typeof Alert>
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<ComponentProps<typeof Alert>>
+
+export const Default: Story = {
+  render: (args) => (
+    <Alert {...args}><AlertTitle>Heads up</AlertTitle><AlertDescription>You can change this alert from the Controls panel.</AlertDescription></Alert>
+  ),
+}
 
 export const Playground: StoryObj<{ variant: "default" | "destructive" | "success" | "warning" | "info"; title: string; description: string }> = {
   args: { variant: "default", title: "Heads up", description: "You can change this alert from the Controls panel." },

@@ -1,28 +1,41 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { ComponentProps } from "react"
 
-// Controls are free-form here, so the args are loosely typed.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type PlaygroundArgs = Record<string, any>
+import { type Placement, placements } from "../_shared"
 
-import { PopoverDemo } from "@/components/docs/demos"
+
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger } from "@/components/ui/popover"
 
-const meta = { title: "Overlay & Feedback/Popover" } satisfies Meta
+const meta = {
+  title: "Overlay & Feedback/Popover",
+  component: PopoverTrigger,
+  tags: ["autodocs"],
+  // Props of the inner Popover part, so they can be changed from Controls too.
+  argTypes: {
+    placement: { control: "select", options: placements, table: { category: "Popover (inner part)" } },
+    offset: { control: "number", table: { category: "Popover (inner part)" } },
+    crossOffset: { control: "number", table: { category: "Popover (inner part)" } },
+    shouldFlip: { control: "boolean", table: { category: "Popover (inner part)" } },
+    isNonModal: { control: "boolean", table: { category: "Popover (inner part)" } },
+  },
+} satisfies Meta<ComponentProps<typeof PopoverTrigger> & InnerArgs>
 export default meta
 
-type Story = StoryObj<typeof meta>
+type InnerArgs = { placement?: Placement; offset?: number; crossOffset?: number; shouldFlip?: boolean; isNonModal?: boolean }
+type Story = StoryObj<ComponentProps<typeof PopoverTrigger> & InnerArgs>
 
-export const Playground: StoryObj = {
-  args: { trigger: "Open popover", title: "Dimensions", description: "Set the size of the label.", placement: "bottom" },
-  argTypes: { trigger: { control: "text" }, title: { control: "text" }, description: { control: "text" }, placement: { control: "select", options: ["bottom", "top", "left", "right"] } },
-  render: ({ trigger, title, description, placement }: PlaygroundArgs) => (
-    <PopoverTrigger><Button variant="outline">{trigger}</Button><Popover placement={placement}><PopoverHeader><PopoverTitle>{title}</PopoverTitle><PopoverDescription>{description}</PopoverDescription></PopoverHeader></Popover></PopoverTrigger>
-  ),
-}
 
 export const Default: Story = {
-  render: () => (
-    <PopoverDemo />
+  render: ({ placement, offset, crossOffset, shouldFlip, isNonModal, ...args }) => (
+    <PopoverTrigger {...args}>
+          <Button variant="outline">Open popover</Button>
+          <Popover placement={placement} offset={offset} crossOffset={crossOffset} shouldFlip={shouldFlip} isNonModal={isNonModal}>
+            <PopoverHeader>
+              <PopoverTitle>Dimensions</PopoverTitle>
+              <PopoverDescription>Set the size of the label.</PopoverDescription>
+            </PopoverHeader>
+          </Popover>
+        </PopoverTrigger>
   ),
 }

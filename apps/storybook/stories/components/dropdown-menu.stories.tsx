@@ -1,34 +1,40 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { ComponentProps } from "react"
 
-// Controls are free-form here, so the args are loosely typed.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type PlaygroundArgs = Record<string, any>
+import { type Placement, placements } from "../_shared"
 
-import { DropdownMenuDemo } from "@/components/docs/demos"
+
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 
-const meta = { title: "Overlay & Feedback/Dropdown Menu" } satisfies Meta
+const meta = {
+  title: "Overlay & Feedback/Dropdown Menu",
+  component: DropdownMenuTrigger,
+  tags: ["autodocs"],
+  // Props of the inner DropdownMenu part, so they can be changed from Controls too.
+  argTypes: {
+    placement: { control: "select", options: placements, table: { category: "DropdownMenu (inner part)" } },
+    offset: { control: "number", table: { category: "DropdownMenu (inner part)" } },
+    selectionMode: { control: "inline-radio", options: ["none", "single", "multiple"], table: { category: "DropdownMenu (inner part)" } },
+    shouldCloseOnSelect: { control: "boolean", table: { category: "DropdownMenu (inner part)" } },
+  },
+} satisfies Meta<ComponentProps<typeof DropdownMenuTrigger> & InnerArgs>
 export default meta
 
-type Story = StoryObj<typeof meta>
+type InnerArgs = { placement?: Placement; offset?: number; selectionMode?: "none" | "single" | "multiple"; shouldCloseOnSelect?: boolean }
+type Story = StoryObj<ComponentProps<typeof DropdownMenuTrigger> & InnerArgs>
 
-export const Playground: StoryObj = {
-  args: { trigger: "Open menu", items: "Profile, Billing, Settings", destructive: "Log out" },
-  argTypes: { trigger: { control: "text" }, items: { control: "text", description: "Comma separated items" }, destructive: { control: "text" } },
-  render: ({ trigger, items, destructive }: PlaygroundArgs) => (
-    <DropdownMenuTrigger>
-      <Button variant="outline">{trigger}</Button>
-      <DropdownMenu aria-label="Account">
-        {String(items).split(",").map((x) => x.trim()).filter(Boolean).map((i) => <DropdownMenuItem key={i} id={i}>{i}</DropdownMenuItem>)}
-        <DropdownMenuSeparator /><DropdownMenuItem id="destructive" variant="destructive">{destructive}</DropdownMenuItem>
-      </DropdownMenu>
-    </DropdownMenuTrigger>
-  ),
-}
 
 export const Default: Story = {
-  render: () => (
-    <DropdownMenuDemo />
+  render: ({ placement, offset, selectionMode, shouldCloseOnSelect, ...args }) => (
+    <DropdownMenuTrigger {...args}>
+          <Button variant="outline">Open menu</Button>
+          <DropdownMenu placement={placement} offset={offset} selectionMode={selectionMode} shouldCloseOnSelect={shouldCloseOnSelect} aria-label="Account">
+            <DropdownMenuItem id="profile">Profile</DropdownMenuItem>
+            <DropdownMenuItem id="billing">Billing</DropdownMenuItem>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem id="logout" variant="destructive">Log out</DropdownMenuItem>
+          </DropdownMenu>
+        </DropdownMenuTrigger>
   ),
 }

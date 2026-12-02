@@ -1,25 +1,23 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { ComponentProps } from "react"
 
-// Controls are free-form here, so the args are loosely typed.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type PlaygroundArgs = Record<string, any>
 
-import { ProgressDemo } from "@/components/docs/demos"
 import { Progress } from "@/components/ui/progress"
 
-const meta = { title: "Display & Data/Progress" } satisfies Meta
+const meta = {
+  title: "Display & Data/Progress",
+  component: Progress,
+  tags: ["autodocs"],
+} satisfies Meta<typeof Progress>
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<ComponentProps<typeof Progress>>
 
-export const Playground: StoryObj = {
-  args: { value: 60, isIndeterminate: false },
-  argTypes: { value: { control: { type: "range", min: 0, max: 100, step: 1 } }, isIndeterminate: { control: "boolean" } },
-  render: ({ value, isIndeterminate }: PlaygroundArgs) => <div className="w-80"><Progress value={value} isIndeterminate={isIndeterminate} aria-label="Upload progress" /></div>,
-}
 
 export const Default: Story = {
-  render: () => (
-    <ProgressDemo />
+  render: (args) => (
+    <div className="w-full max-w-sm">
+          <Progress {...args} value={60} aria-label="Upload progress" />
+        </div>
   ),
 }

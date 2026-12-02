@@ -1,20 +1,23 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+import type { ComponentProps } from "react"
 
 import { Badge } from "@/components/ui/badge"
 
-const meta = { title: "Display & Data/Badge" } satisfies Meta
+const meta = {
+  title: "Display & Data/Badge",
+  component: Badge,
+  tags: ["autodocs"],
+} satisfies Meta<typeof Badge>
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj<ComponentProps<typeof Badge>>
 
-export const Playground: StoryObj = {
-  args: { children: "Badge", variant: "default" },
-  argTypes: {
-    children: { control: "text" },
-    variant: { control: "select", options: ["default", "secondary", "destructive", "success", "warning", "info", "outline", "ghost", "link"] },
-  },
-  render: (args) => <Badge {...args} />,
+export const Default: Story = {
+  render: (args) => (
+    <Badge {...args}>Badge</Badge>
+  ),
 }
+
 
 
 export const Variants: Story = {
