@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { TooltipDemo } from "@/components/docs/demos"
+import { TooltipDemo } from "@/components/docs/demos/tooltip-demo"
 import {
   DocCode,
   DocPreviewTabs,

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { CarouselDemo } from "@/components/docs/demos"
+import { CarouselDemo } from "@/components/docs/demos/carousel-demo"
 import {
   DocCode,
   DocPreviewTabs,

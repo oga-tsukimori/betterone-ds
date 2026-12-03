@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { RadioGroupDemo } from "@/components/docs/demos"
+import { RadioGroupDemo } from "@/components/docs/demos/radio-group-demo"
 import {
   DocCode,
   DocPreviewTabs,

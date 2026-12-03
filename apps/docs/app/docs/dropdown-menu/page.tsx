@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { DropdownMenuDemo } from "@/components/docs/demos"
+import { DropdownMenuDemo } from "@/components/docs/demos/dropdown-menu-demo"
 import {
   DocCode,
   DocPreviewTabs,

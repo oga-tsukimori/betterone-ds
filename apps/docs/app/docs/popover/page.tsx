@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { PopoverDemo } from "@/components/docs/demos"
+import { PopoverDemo } from "@/components/docs/demos/popover-demo"
 import {
   DocCode,
   DocPreviewTabs,

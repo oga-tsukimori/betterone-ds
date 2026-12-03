@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { SeparatorDemo } from "@/components/docs/demos"
+import { SeparatorDemo } from "@/components/docs/demos/separator-demo"
 import {
   DocCode,
   DocPreviewTabs,

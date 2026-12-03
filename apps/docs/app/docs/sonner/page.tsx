@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { SonnerDemo } from "@/components/docs/demos"
+import { SonnerDemo } from "@/components/docs/demos/sonner-demo"
 import {
   DocCode,
   DocPreviewTabs,

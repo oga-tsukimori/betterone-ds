@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import * as React from "react"
 import {
   ArrowRight,
@@ -11,6 +12,7 @@ import {
   Storefront,
 } from "@phosphor-icons/react"
 
+import { useTheme } from "@/components/theme-provider"
 import { Badge } from "@/components/ui/badge"
 import { LinkButton } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -189,6 +191,8 @@ export function Products() {
   const [i, setI] = React.useState(0)
   const p = PRODUCTS[i]
   const [tilt, setTilt] = React.useState({ x: 0, y: 0 })
+  const { resolvedTheme } = useTheme()
+  const mode = resolvedTheme
   return (
     <section id="products" className="mx-auto max-w-7xl px-5 py-24">
       <SectionHead
@@ -257,21 +261,14 @@ export function Products() {
               </span>
             </div>
             <div className="relative w-full overflow-hidden rounded-xl border bg-background" style={{ aspectRatio: p.ratio }}>
-              {(["light", "dark"] as const).map((mode) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={`${p.id}-${mode}`}
-                  src={`${p.img}-${mode}.png`}
-                  alt={`${p.name} screen (${mode} mode) built with BetterOne components`}
-                  width={2880}
-                  height={1800}
-                  decoding="async"
-                  className={cn(
-                    "bo-fade-up absolute inset-0 size-full object-cover object-top",
-                    mode === "light" ? "dark:hidden" : "hidden dark:block"
-                  )}
-                />
-              ))}
+              <Image
+                key={`${p.id}-${mode}`}
+                src={`${p.img}-${mode}.png`}
+                alt={`${p.name} screen (${mode} mode) built with BetterOne components`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 900px"
+                className="bo-fade-up object-cover object-top"
+              />
             </div>
           </div>
         </Reveal>
@@ -365,20 +362,16 @@ function ProductsArt() {
 }
 
 function PlaygroundArt() {
+  const { resolvedTheme } = useTheme()
   return (
     <StackedSheets tone="var(--tag-mint)">
-      {/* eslint-disable @next/next/no-img-element */}
-      <img
-        src="/products/pos-light.png"
+      <Image
+        src={`/products/pos-${resolvedTheme}.png`}
         alt=""
-        className="absolute inset-0 size-full origin-top-left scale-[1.5] object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.65] dark:hidden"
+        fill
+        sizes="(max-width: 768px) 82vw, 360px"
+        className="origin-top-left scale-[1.5] object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.65]"
       />
-      <img
-        src="/products/pos-dark.png"
-        alt=""
-        className="absolute inset-0 hidden size-full origin-top-left scale-[1.5] object-cover object-left-top transition-transform duration-700 group-hover:scale-[1.65] dark:block"
-      />
-      {/* eslint-enable @next/next/no-img-element */}
     </StackedSheets>
   )
 }

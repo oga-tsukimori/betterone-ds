@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { PaginationDemo } from "@/components/docs/demos"
+import { PaginationDemo } from "@/components/docs/demos/pagination-demo"
 import {
   DocCode,
   DocPreviewTabs,

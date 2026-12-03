@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { BreadcrumbDemo } from "@/components/docs/demos"
+import { BreadcrumbDemo } from "@/components/docs/demos/breadcrumb-demo"
 import {
   DocCode,
   DocPreviewTabs,

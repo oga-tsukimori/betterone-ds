@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { SidebarDemo } from "@/components/docs/demos"
+import { SidebarDemo } from "@/components/docs/demos/sidebar-demo"
 import {
   DocCode,
   DocPreviewTabs,

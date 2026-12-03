@@ -76,16 +76,24 @@ const SUGGESTIONS = [
 
 /* --------------------------------------------------------- typewriter */
 
-function useTypewriter(words: string[], active: boolean) {
+const TYPEWRITER_WORDS = [
+  "Search components…",
+  "Button",
+  "Cart Panel",
+  "colors/primary",
+  "Payment Panel",
+  "radius/md",
+]
+
+function TypewriterPlaceholder() {
   const [text, setText] = React.useState("")
   React.useEffect(() => {
-    if (!active) return
     let wi = 0
     let ci = 0
     let del = false
     let t: ReturnType<typeof setTimeout>
     const step = () => {
-      const w = words[wi]
+      const w = TYPEWRITER_WORDS[wi]
       if (!del) {
         ci++
         setText(w.slice(0, ci))
@@ -100,7 +108,7 @@ function useTypewriter(words: string[], active: boolean) {
         setText(w.slice(0, ci))
         if (ci === 0) {
           del = false
-          wi = (wi + 1) % words.length
+          wi = (wi + 1) % TYPEWRITER_WORDS.length
           t = setTimeout(step, 350)
           return
         }
@@ -109,8 +117,13 @@ function useTypewriter(words: string[], active: boolean) {
     }
     t = setTimeout(step, 600)
     return () => clearTimeout(t)
-  }, [words, active])
-  return text
+  }, [])
+  return (
+    <span className="pointer-events-none absolute left-14 text-base text-muted-foreground">
+      {text}
+      <span className="bo-caret ml-0.5 inline-block h-4 w-px translate-y-0.5 bg-foreground" />
+    </span>
+  )
 }
 
 /* --------------------------------------------------------- search bar */
@@ -126,14 +139,13 @@ export function SearchBar({
 }) {
   const [focus, setFocus] = React.useState(false)
   const [idx, setIdx] = React.useState(0)
-  const words = React.useMemo(
-    () => ["Search components…", "Button", "Cart Panel", "colors/primary", "Payment Panel", "radius/md"],
-    []
+  const results = React.useMemo(
+    () =>
+      SUGGESTIONS.filter((s) =>
+        s.name.toLowerCase().includes(value.trim().toLowerCase())
+      ).slice(0, 6),
+    [value]
   )
-  const typed = useTypewriter(words, !focus && !value)
-  const results = SUGGESTIONS.filter((s) =>
-    s.name.toLowerCase().includes(value.trim().toLowerCase())
-  ).slice(0, 6)
 
   return (
     <div className="relative w-full">
@@ -170,12 +182,7 @@ export function SearchBar({
           aria-label="Search components and tokens"
           className="h-full min-w-0 flex-1 bg-transparent text-base outline-none"
         />
-        {!value && !focus && (
-          <span className="pointer-events-none absolute left-14 text-base text-muted-foreground">
-            {typed}
-            <span className="bo-caret ml-0.5 inline-block h-4 w-px translate-y-0.5 bg-foreground" />
-          </span>
-        )}
+        {!value && !focus && <TypewriterPlaceholder />}
         <kbd className="hidden items-center gap-0.5 rounded-md border bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground sm:flex">
           <Command className="size-3" /> K
         </kbd>

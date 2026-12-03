@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { InputOtpDemo } from "@/components/docs/demos"
+import { InputOtpDemo } from "@/components/docs/demos/input-otp-demo"
 import {
   DocCode,
   DocPreviewTabs,

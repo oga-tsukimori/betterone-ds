@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { AspectRatioDemo } from "@/components/docs/demos"
+import { AspectRatioDemo } from "@/components/docs/demos/aspect-ratio-demo"
 import {
   DocCode,
   DocPreviewTabs,

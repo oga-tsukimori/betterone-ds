@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { HoverCardDemo } from "@/components/docs/demos"
+import { HoverCardDemo } from "@/components/docs/demos/hover-card-demo"
 import {
   DocCode,
   DocPreviewTabs,

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { FormDemo } from "@/components/docs/demos"
+import { FormDemo } from "@/components/docs/demos/form-demo"
 import {
   DocCode,
   DocPreviewTabs,

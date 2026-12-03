@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { DialogDemo } from "@/components/docs/demos"
+import { DialogDemo } from "@/components/docs/demos/dialog-demo"
 import {
   DocCode,
   DocPreviewTabs,

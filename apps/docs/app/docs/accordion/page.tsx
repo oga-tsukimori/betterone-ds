@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { AccordionDemo } from "@/components/docs/demos"
+import { AccordionDemo } from "@/components/docs/demos/accordion-demo"
 import {
   DocCode,
   DocPreviewTabs,

@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { CommandDemo } from "@/components/docs/demos"
+import { CommandDemo } from "@/components/docs/demos/command-demo"
 import {
   DocCode,
   DocPreviewTabs,

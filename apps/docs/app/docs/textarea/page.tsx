@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { TextareaDemo } from "@/components/docs/demos"
+import { TextareaDemo } from "@/components/docs/demos/textarea-demo"
 import {
   DocCode,
   DocPreviewTabs,

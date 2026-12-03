@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { ScrollAreaDemo } from "@/components/docs/demos"
+import { ScrollAreaDemo } from "@/components/docs/demos/scroll-area-demo"
 import {
   DocCode,
   DocPreviewTabs,

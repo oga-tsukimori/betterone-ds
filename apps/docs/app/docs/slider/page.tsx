@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { SliderDemo } from "@/components/docs/demos"
+import { SliderDemo } from "@/components/docs/demos/slider-demo"
 import {
   DocCode,
   DocPreviewTabs,

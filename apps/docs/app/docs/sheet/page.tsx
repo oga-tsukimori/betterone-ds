@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { SheetDemo } from "@/components/docs/demos"
+import { SheetDemo } from "@/components/docs/demos/sheet-demo"
 import {
   DocCode,
   DocPreviewTabs,

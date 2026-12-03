@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { DatePickerDemo } from "@/components/docs/demos"
+import { DatePickerDemo } from "@/components/docs/demos/date-picker-demo"
 import {
   DocCode,
   DocPreviewTabs,

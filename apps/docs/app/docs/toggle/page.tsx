@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { ToggleDemo } from "@/components/docs/demos"
+import { ToggleDemo } from "@/components/docs/demos/toggle-demo"
 import {
   DocCode,
   DocPreviewTabs,

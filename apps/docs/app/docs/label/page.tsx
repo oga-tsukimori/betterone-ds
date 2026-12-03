@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { LabelDemo } from "@/components/docs/demos"
+import { LabelDemo } from "@/components/docs/demos/label-demo"
 import {
   DocCode,
   DocPreviewTabs,

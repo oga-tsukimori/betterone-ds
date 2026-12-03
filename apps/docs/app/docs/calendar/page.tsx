@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { CalendarDemo } from "@/components/docs/demos"
+import { CalendarDemo } from "@/components/docs/demos/calendar-demo"
 import {
   DocCode,
   DocPreviewTabs,

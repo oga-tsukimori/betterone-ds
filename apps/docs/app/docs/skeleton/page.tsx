@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { SkeletonDemo } from "@/components/docs/demos"
+import { SkeletonDemo } from "@/components/docs/demos/skeleton-demo"
 import {
   DocCode,
   DocPreviewTabs,
