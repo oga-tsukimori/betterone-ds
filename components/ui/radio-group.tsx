@@ -33,7 +33,7 @@ function RadioGroupItem({ className, children, ...props }: RadioProps) {
         <>
           <span
             data-slot="radio-group-indicator"
-            className="relative flex aspect-square size-4 shrink-0 items-center justify-center rounded-full border border-transparent bg-input/90 group-data-[selected]/radio-group-item:bg-primary group-data-[focus-visible]/radio-group-item:ring-2 group-data-[focus-visible]/radio-group-item:ring-ring group-data-[invalid]/radio-group-item:border-destructive group-data-[invalid]/radio-group-item:ring-3 group-data-[invalid]/radio-group-item:ring-destructive/20"
+            className="relative flex aspect-square size-(--size-check) shrink-0 items-center justify-center rounded-full border border-transparent bg-input/90 group-data-[selected]/radio-group-item:bg-primary group-data-[focus-visible]/radio-group-item:ring-2 group-data-[focus-visible]/radio-group-item:ring-ring group-data-[invalid]/radio-group-item:border-destructive group-data-[invalid]/radio-group-item:ring-3 group-data-[invalid]/radio-group-item:ring-destructive/20"
           >
             {isSelected && (
               <span className="size-2 rounded-full bg-primary-foreground dark:size-2.5" />
