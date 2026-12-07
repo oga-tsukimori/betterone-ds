@@ -199,7 +199,7 @@ export function Products({
   const { resolvedTheme } = useTheme()
   const mode = resolvedTheme
   return (
-    <section id="products" className="mx-auto max-w-7xl px-5 py-24">
+    <section id="products" className="mx-auto max-w-7xl overflow-x-clip px-5 py-24">
       <SectionHead
         eyebrow={eyebrow}
         title={title}
@@ -228,7 +228,7 @@ export function Products({
         </div>
       </Reveal>
 
-      <div className="mt-8 grid items-center gap-8 lg:grid-cols-[320px_1fr]">
+      <div className="mt-8 grid grid-cols-1 items-center gap-8 *:min-w-0 lg:grid-cols-[320px_1fr]">
         <Reveal from="left" className="space-y-4" delay={150}>
           <h3 className="font-heading text-3xl font-bold">{p.name}</h3>
           <p className="text-muted-foreground">{p.blurb}</p>

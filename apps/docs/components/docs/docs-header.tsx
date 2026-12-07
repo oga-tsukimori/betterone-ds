@@ -5,6 +5,7 @@ import * as React from "react"
 import { useRouter } from "next/navigation"
 import { useTheme } from "@/components/theme-provider"
 
+import { MobileMenu } from "@/components/docs/mobile-menu"
 import { Brand, NavLinks } from "@/components/landing/nav"
 import { docsPages } from "@/lib/docs-nav"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -42,7 +43,8 @@ export function DocsHeader() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-5">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-6 sm:px-5">
+        <MobileMenu className="-ml-2 sm:-mr-4" />
         <Brand />
         <NavLinks />
 
@@ -51,14 +53,14 @@ export function DocsHeader() {
           variant="outline"
           size="sm"
           aria-label="Search docs"
-          className="w-60 justify-between text-muted-foreground"
+          className="w-(--size-control-sm) justify-center px-0 text-muted-foreground md:w-60 md:justify-between md:px-3"
           onPress={() => setOpen(true)}
         >
           <span className="flex items-center gap-2">
             <MagnifyingGlass className="size-3.5" aria-hidden="true" />
-            Search docs…
+            <span className="hidden md:inline">Search docs…</span>
           </span>
-          <kbd className="font-mono text-xs">⌘K</kbd>
+          <kbd className="hidden font-mono text-xs md:inline">⌘K</kbd>
         </Button>
         <Button
           variant="outline"

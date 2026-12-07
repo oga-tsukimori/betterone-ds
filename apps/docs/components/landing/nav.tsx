@@ -8,6 +8,7 @@ import { docsNav } from "@/lib/docs-nav"
 import { FigmaLogo, Moon, Sun } from "@phosphor-icons/react"
 import { useTheme } from "@/components/theme-provider"
 
+import { MobileMenu } from "@/components/docs/mobile-menu"
 import { Button, LinkButton } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -33,7 +34,7 @@ export function NavLinks({ className }: { className?: string }) {
   const pathname = usePathname()
   const active = activeTab(pathname)
   return (
-    <nav className={cn("ml-4 hidden items-center gap-1 md:flex", className)} aria-label="Main">
+    <nav className={cn("ml-4 hidden items-center gap-1 lg:flex", className)} aria-label="Main">
       {LINKS.map((l) => {
         const isActive = active === l.label
         return (
@@ -111,7 +112,8 @@ export function Nav() {
       )}
     >
       <ScrollBar />
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-5">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-6 sm:px-5">
+        <MobileMenu className="-ml-2 sm:-mr-4" />
         <Brand />
         <NavLinks />
         <div className="ml-auto flex items-center gap-2">
@@ -127,7 +129,7 @@ export function Nav() {
           <LinkButton href="https://www.figma.com/design/nQmaPvh4NuFPUl6kmfTYFm/Gaga_DS" target="_blank" variant="outline" className="hidden sm:inline-flex">
             <FigmaLogo /> Figma file
           </LinkButton>
-          <LinkButton href="/docs">Get started</LinkButton>
+          <LinkButton href="/docs" className="hidden sm:inline-flex">Get started</LinkButton>
         </div>
       </div>
     </header>

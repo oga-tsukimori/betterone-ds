@@ -1,3 +1,4 @@
+import { AutoScrollText } from "@/components/docs/auto-scroll-text"
 import type { Metadata } from "next"
 
 import {
@@ -108,9 +109,7 @@ export default function ButtonDocsPage() {
               <TabsTrigger id="preview">Preview</TabsTrigger>
               <TabsTrigger id="code">Code</TabsTrigger>
             </TabsList>
-            <span className="font-mono text-xs text-muted-foreground">
-              components/ui/button.tsx
-            </span>
+            <AutoScrollText className="font-mono text-xs text-muted-foreground">components/ui/button.tsx</AutoScrollText>
           </div>
           <TabsContent id="preview" className="m-0">
             <div className="flex min-h-[220px] flex-wrap items-center justify-center gap-3 bg-background bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[length:16px_16px] p-8">

@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { AutoScrollText } from "@/components/docs/auto-scroll-text"
 import { cn } from "@/lib/utils"
 import {
   Table,
@@ -194,7 +195,7 @@ export function DocSection({
 export function DocPreview({ children }: { children: React.ReactNode }) {
   return (
     <div className="overflow-hidden rounded-xl border">
-      <div className="flex min-h-[220px] flex-wrap items-center justify-center gap-3 bg-background bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[length:16px_16px] p-8">
+      <div className="flex min-h-[220px] flex-wrap items-center justify-center-safe gap-3 overflow-x-auto bg-background bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[length:16px_16px] p-8">
         {children}
       </div>
     </div>
@@ -242,12 +243,12 @@ export function DocPreviewTabs({
             <TabsTrigger id="preview">Preview</TabsTrigger>
             <TabsTrigger id="code">Code</TabsTrigger>
           </TabsList>
-          <span className="font-mono text-xs text-muted-foreground">
+          <AutoScrollText className="font-mono text-xs text-muted-foreground">
             {file}
-          </span>
+          </AutoScrollText>
         </div>
         <TabsContent id="preview" className="m-0">
-          <div className="flex min-h-[220px] flex-wrap items-center justify-center gap-3 bg-background bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[length:16px_16px] p-8">
+          <div className="flex min-h-[220px] flex-wrap items-center justify-center-safe gap-3 overflow-x-auto bg-background bg-[radial-gradient(var(--border)_1px,transparent_1px)] bg-[length:16px_16px] p-8">
             {preview}
           </div>
         </TabsContent>

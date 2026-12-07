@@ -10,7 +10,7 @@ export function DocsSidebar() {
   const pathname = usePathname()
 
   return (
-    <aside className="flex w-full flex-col gap-6 border-b text-sm px-4 py-6 pl-8 md:sticky md:top-[65px] md:h-[calc(100svh-65px)] md:w-[260px] md:shrink-0 md:self-start md:overflow-y-auto md:border-r md:border-b-0 md:pb-12">
+    <aside className="sticky top-[65px] hidden h-[calc(100svh-65px)] w-[260px] shrink-0 flex-col gap-6 self-start overflow-y-auto border-r px-4 py-6 pb-12 pl-8 text-sm lg:flex">
       {docsNav.map((group) => (
         <div key={group.title} className="flex flex-col gap-0.5">
           <span className="mb-1 text-xs font-medium text-muted-foreground">{group.title}</span>
