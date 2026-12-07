@@ -7,6 +7,7 @@ const siteUrl = "https://design.betterone.work"
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: siteUrl, changeFrequency: "weekly", priority: 1 },
+    { url: `${siteUrl}/releases`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${siteUrl}/docs`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/docs/color`, changeFrequency: "monthly", priority: 0.7 },
     {

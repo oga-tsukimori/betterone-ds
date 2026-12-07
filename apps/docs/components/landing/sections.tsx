@@ -16,7 +16,7 @@ import { useTheme } from "@/components/theme-provider"
 import { Badge } from "@/components/ui/badge"
 import { LinkButton } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { Brand } from "./nav"
+import { SloganLens } from "./slogan-lens"
 
 /* --------------------------------------------------- reveal on scroll */
 
@@ -243,9 +243,6 @@ export function Products({
               </span>
             ))}
           </div>
-          <LinkButton href={`/docs/templates/dashboard`} variant="outline">
-            View {p.name} screens <ArrowRight weight="bold" />
-          </LinkButton>
         </Reveal>
         <Reveal from="right" delay={200}>
           <div
@@ -500,16 +497,26 @@ export function Cta({
 /* ----------------------------------------------------------- footer */
 
 export function Footer({
-  tagline = "BetterOne design system · Luma · Mist · Green · Tanker + Inter · Phosphor",
-}: { tagline?: string } = {}) {
+  slogan = "You deserve a better solution",
+  copyright = "© 2026 BetterOne. All rights reserved.",
+  author = "Gaga",
+}: { slogan?: string; copyright?: string; author?: string } = {}) {
   return (
-    <footer className="border-t">
-      <Reveal className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row">
-        <Brand />
-        <p className="text-sm text-muted-foreground">
-          {tagline}
-        </p>
-      </Reveal>
+    <footer className="bg-[var(--brand-mint)] pt-8 text-primary-foreground md:pt-12">
+      <SloganLens key={slogan} text={slogan} />
+      <div className="mt-4 border-t border-primary-foreground/15">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 py-4 font-mono text-xs tracking-wide sm:flex-row">
+          <span className="text-primary-foreground/70">{copyright}</span>
+          <a
+            href="https://www.linkedin.com/in/yoon-nadi-soe/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex min-h-(--size-control-sm) items-center underline underline-offset-4"
+          >
+            Built by {author}
+          </a>
+        </div>
+      </div>
     </footer>
   )
 }

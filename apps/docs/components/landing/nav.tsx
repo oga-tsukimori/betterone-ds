@@ -13,6 +13,7 @@ import { Button, LinkButton } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 export const LINKS = [
+  { label: "New releases", href: "/releases" },
   { label: "Docs", href: "/docs" },
   { label: "Components", href: "/docs/buttons" },
   { label: "Patterns", href: "/docs/templates/dashboard" },
@@ -23,6 +24,7 @@ const GETTING_STARTED = new Set(docsNav[0].items.map((i) => i.href))
 
 // Which top-level tab a path belongs to, so the current one can show as active.
 export function activeTab(pathname: string): string | null {
+  if (pathname.startsWith("/releases")) return "New releases"
   if (pathname.startsWith("/playground")) return "Playground"
   if (pathname.startsWith("/docs/templates")) return "Patterns"
   if (pathname === "/docs" || GETTING_STARTED.has(pathname)) return "Docs"

@@ -16,6 +16,7 @@ type PageArgs = {
   showCta: boolean
   showFooter: boolean
   heroBadge: string
+  heroBadgeNote: string
   heroTitle: string
   heroDescription: string
   marqueeItems: string
@@ -29,7 +30,9 @@ type PageArgs = {
   ctaDescription: string
   ctaPrimaryLabel: string
   ctaSecondaryLabel: string
-  footerTagline: string
+  footerSlogan: string
+  footerCopyright: string
+  footerAuthor: string
 }
 
 const section = (category: string) => ({ table: { category } })
@@ -52,7 +55,8 @@ const meta = {
     showGetStarted: true,
     showCta: true,
     showFooter: true,
-    heroBadge: "v1.0",
+    heroBadge: "v2.0",
+    heroBadgeNote: "Mobile tokens updated ✨",
     heroTitle: "Built for today. Designed for what’s next.",
     heroDescription:
       "BetterOne brings together design tokens, reusable components, and scalable UI patterns for products across industries.",
@@ -67,7 +71,9 @@ const meta = {
     ctaDescription: "Start with the tokens, copy a component, ship a screen.",
     ctaPrimaryLabel: "Get started",
     ctaSecondaryLabel: "Open playground",
-    footerTagline: "BetterOne design system · Luma · Mist · Green · Tanker + Inter · Phosphor",
+    footerSlogan: "You deserve a better solution",
+    footerCopyright: "© 2026 BetterOne. All rights reserved.",
+    footerAuthor: "Gaga",
   },
   argTypes: {
     showNav: { control: "boolean", ...section("Page sections") },
@@ -78,6 +84,7 @@ const meta = {
     showCta: { control: "boolean", ...section("Page sections") },
     showFooter: { control: "boolean", ...section("Page sections") },
     heroBadge: { control: "text", ...section("Hero") },
+    heroBadgeNote: { control: "text", ...section("Hero") },
     heroTitle: { control: "text", ...section("Hero") },
     heroDescription: { control: "text", ...section("Hero") },
     marqueeItems: { control: "text", description: "Comma separated", ...section("Marquee") },
@@ -91,7 +98,9 @@ const meta = {
     ctaDescription: { control: "text", ...section("Call to action") },
     ctaPrimaryLabel: { control: "text", ...section("Call to action") },
     ctaSecondaryLabel: { control: "text", ...section("Call to action") },
-    footerTagline: { control: "text", ...section("Footer") },
+    footerSlogan: { control: "text", ...section("Footer") },
+    footerCopyright: { control: "text", ...section("Footer") },
+    footerAuthor: { control: "text", ...section("Footer") },
   },
 } satisfies Meta<PageArgs>
 export default meta
@@ -105,7 +114,7 @@ const Page = ({ children }: { children: React.ReactNode }) => (
 const list = (value: string) => value.split(",").map((x) => x.trim()).filter(Boolean)
 
 // Remount a section when its copy changes, so the entrance animations replay.
-const hero = (a: PageArgs) => <Hero key={`${a.heroBadge}${a.heroTitle}${a.heroDescription}`} badge={a.heroBadge} title={a.heroTitle} description={a.heroDescription} />
+const hero = (a: PageArgs) => <Hero key={`${a.heroBadge}${a.heroBadgeNote}${a.heroTitle}${a.heroDescription}`} badge={a.heroBadge} badgeNote={a.heroBadgeNote} title={a.heroTitle} description={a.heroDescription} />
 const marquee = (a: PageArgs) => <Marquee key={a.marqueeItems} items={list(a.marqueeItems)} />
 const products = (a: PageArgs) => <Products eyebrow={a.productsEyebrow} title={a.productsTitle} sub={a.productsSub} />
 const getStarted = (a: PageArgs) => <GetStarted title={a.getStartedTitle} />
@@ -119,7 +128,7 @@ const cta = (a: PageArgs) => (
     secondaryLabel={a.ctaSecondaryLabel}
   />
 )
-const footer = (a: PageArgs) => <Footer tagline={a.footerTagline} />
+const footer = (a: PageArgs) => <Footer slogan={a.footerSlogan} copyright={a.footerCopyright} author={a.footerAuthor} />
 
 // The full page shows every control; each section story below shows only its own.
 export const FullPage: Story = {

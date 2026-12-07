@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import Link from "next/link"
 import {
   ArrowRight,
   Command,
@@ -314,11 +315,13 @@ function Arrows({ offsets }: { offsets: { x: number; y: number }[] }) {
 /* --------------------------------------------------------------- hero */
 
 export function Hero({
-  badge = "v1.0",
+  badge = "v2.0",
+  badgeNote = "Mobile tokens updated ✨",
   title = "Built for today. Designed for what’s next.",
   description = "BetterOne brings together design tokens, reusable components, and scalable UI patterns for products across industries.",
 }: {
   badge?: string
+  badgeNote?: string
   title?: string
   description?: string
 } = {}) {
@@ -386,9 +389,13 @@ export function Hero({
         className="relative mx-auto max-w-4xl px-5 text-center will-change-transform"
         style={{ transform: "translateY(calc(var(--sy, 0) * 0.1px))", opacity: "calc(1 - var(--sy, 0) / 900)" }}
       >
-        <div className="bo-fade-up inline-flex items-center gap-2 rounded-full border bg-background/80 py-1 pr-3 pl-1 text-sm backdrop-blur">
+        <Link
+          href="/releases"
+          className="bo-fade-up inline-flex min-h-(--size-control-sm) items-center gap-2 rounded-full border bg-background/80 py-1 pr-3 pl-1 text-sm backdrop-blur transition-colors outline-none hover:border-primary focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
           <span className="rounded-full bg-foreground px-2 py-0.5 text-xs font-semibold text-background">{badge}</span>
-        </div>
+          <span className="font-medium">{badgeNote}</span>
+        </Link>
         <h1
           className="bo-fade-up mx-auto mt-8 max-w-4xl font-display text-5xl leading-[1.05] text-balance sm:text-6xl md:text-7xl"
           style={{ animationDelay: "0.08s" }}
