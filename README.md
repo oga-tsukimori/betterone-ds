@@ -1,77 +1,85 @@
-# betterone-ds
+<div align="center">
 
-Design system for betterone products, as one monorepo.
+# BetterOne Design System
 
-## Repo layout
+**The common ground for every BetterOne product, on desktop, tablet and mobile.**
 
-```
-packages/ui        components, tokens, shadcn registry (source of truth)
-packages/cli       betterone-ds CLI
-apps/docs          docs site (Next.js)      -> ds.<your-domain>
-apps/storybook     Storybook                -> storybook.<your-domain>
-apps/<product>     store-cms, inventory, pos, pos-inventory (add as each product moves in)
-```
+[![Version](https://img.shields.io/badge/version-2.0.0-2edca2)](CHANGELOG.md)
+![React](https://img.shields.io/badge/React-19-149eca)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8)
+![Storybook](https://img.shields.io/badge/Storybook-11-ff4785)
 
-Use Node 22 (`nvm use`), then `npm install` at the root.
+[Documentation](https://design.betterone.work) · [Storybook](https://storybook.betterone.work) · [Figma](https://www.figma.com/design/nQmaPvh4NuFPUl6kmfTYFm/Gaga_DS) · [Changelog](CHANGELOG.md)
 
-```bash
-npm run dev               # docs site on :3000
-npm run storybook         # Storybook on :6006
-npm run build-storybook   # static build in apps/storybook/storybook-static
-npm run registry:build    # regenerate packages/ui/public/r
-npm run typecheck
-```
+</div>
 
-## Deploying on Vercel
+---
 
-Create one Vercel project per app from this repo, each with its own Root Directory and domain:
+## Overview
 
-| Project | Root Directory | Build command | Output | Domain |
-| --- | --- | --- | --- | --- |
-| docs | `apps/docs` | default (`next build`) | default | `ds.<your-domain>` |
-| storybook | `apps/storybook` | `npm run build` | `storybook-static` | `storybook.<your-domain>` |
-| each product | `apps/<product>` | default | default | its own subdomain |
+BetterOne Design System is the **common ground for all BetterOne products**, not only POS and Inventory. Online stores, content management, point of sale, inventory, salon management and whatever comes next can start from the same colors, sizes, type and components.
 
-Leave "Include source files outside of the Root Directory" on, because every app imports `packages/ui`. Set Node to 22.x. Add the domain under Project, Settings, Domains, then create the CNAME record Vercel shows at your DNS provider.
+Designers work from the Figma library, developers use the matching components, and every product stays consistent.
 
-## Adding a product
+## Made for these products
 
-Create `apps/<product>` as a Next.js app, add `"@betterone/ui": "*"` to its dependencies, copy the `paths` block and `next.config.ts` from `apps/docs`, and import `packages/ui/styles/globals.css` from its own `globals.css`. Edit a component once in `packages/ui` and every app and Storybook picks it up.
+<table>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/store-cms.png" alt="Store &amp; CMS"><br><b>Store &amp; CMS</b><br>Online shop with content management</td>
+<td width="50%" valign="top"><img src="docs/images/inventory.png" alt="Inventory"><br><b>Inventory</b><br>Stock management for retail</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/images/pos-inventory.png" alt="POS &amp; Inventory"><br><b>POS &amp; Inventory</b><br>Selling and stock in one system</td>
+<td width="50%" valign="top"><img src="docs/images/beauty-salon.png" alt="Beauty &amp; Nail Salon"><br><b>Beauty &amp; Nail Salon</b><br>Management and point of sale</td>
+</tr>
+</table>
 
+## Why this design system
 
-## Tokens
+- 🤝 **One language for every product:** learn it once, use it everywhere
+- ⚡ **Faster delivery:** start from ready components instead of a blank screen
+- 🔗 **Design matches code:** Figma and components share the same tokens
+- 🎨 **Change once, update everywhere:** colors and sizes come from tokens
+- 🌗 **Light and dark themes** built in
+- 📐 **Fits the device:** compact, default and touch densities
+- 🇲🇲 **Ready for English and Burmese**
+- ♿ **Accessible foundations:** built on React Aria
+- 🛠️ **You own the code:** components are copied into your project, free to adapt
 
-Add the tokens before any component. Components rely on them for colors, control sizes and z-index.
+## Explore
 
-```bash
-npx betterone-ds add tokens
-```
+| | What you'll find |
+| --- | --- |
+| [Documentation](https://design.betterone.work) | Every component with examples |
+| [Playground](https://design.betterone.work/playground) | Test the themes and variables |
+| [Storybook](https://storybook.betterone.work) | Try components and change their settings live |
+| [Figma](https://www.figma.com/design/nQmaPvh4NuFPUl6kmfTYFm/Gaga_DS) | The design library |
 
-For Burmese, set `lang="my"` and load Noto Sans Myanmar with the CSS variable `--font-noto-myanmar`:
+## Version 2: now on mobile
 
-```tsx
-const fontMyanmar = Noto_Sans_Myanmar({
-  subsets: ["myanmar"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-noto-myanmar",
-  preload: false,
-})
-```
+*December 2026*
 
-## Adding components
+- 📱 **Mobile and tablet:** layouts that adapt to smaller screens, with a hamburger menu
+- 👆 **Three densities:** compact for data-heavy screens, default for everyday use, touch for POS and phones
+- 🧩 **Storybook:** preview and test components and tokens in the browser
+- 🇲🇲 **Burmese typography:** type settings made for Burmese text
+- 📦 **One repository:** components, docs and Storybook live together
 
-To add components to your app, run the following command:
+## Version 1: the foundation
 
-```bash
-npx shadcn@latest add button
-```
+*November 2026*
 
-This will place the ui components in the `components` directory.
+- 🎨 Colors and tokens matched to Figma, in light and dark themes
+- 🧱 A core component library with Phosphor icons
+- 📖 A documentation site with search and a playground
+- 🚚 A shadcn registry for sharing components between projects
 
-## Using components
+See the [changelog](CHANGELOG.md) for details.
 
-To use the components in your app, import them as follows:
+## Built with
 
-```tsx
-import { Button } from "@/components/ui/button";
-```
+React 19 · Tailwind CSS 4 · React Aria · Next.js · Storybook 11
+
+## Author
+
+Designed and built by **[Gaga](https://www.linkedin.com/in/yoon-nadi-soe/)**.

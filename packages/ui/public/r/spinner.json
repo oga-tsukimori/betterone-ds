@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "components/ui/spinner.tsx",
-      "content": "import { SpinnerGap } from \"@phosphor-icons/react\"\nimport { cn } from \"cn\"\n\nfunction Spinner({ className, ...props }: React.ComponentProps<\"svg\">) {\n  return (\n    <SpinnerGap data-slot=\"spinner\" role=\"status\" aria-label=\"Loading\" className={cn(\"size-4 animate-spin\", className)} {...props} />\n  )\n}\n\nexport { Spinner }\n",
+      "content": "import { SpinnerGap } from \"@phosphor-icons/react/ssr\"\nimport { cn } from \"cn\"\n\nfunction Spinner({ className, ...props }: React.ComponentProps<\"svg\">) {\n  return (\n    <SpinnerGap data-slot=\"spinner\" role=\"status\" aria-label=\"Loading\" className={cn(\"size-4 animate-spin\", className)} {...props} />\n  )\n}\n\nexport { Spinner }\n",
       "type": "registry:ui"
     }
   ],

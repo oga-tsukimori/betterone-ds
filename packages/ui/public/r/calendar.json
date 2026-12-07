@@ -10,8 +10,8 @@
     "react-aria-components"
   ],
   "registryDependencies": [
-    "button",
-    "select"
+    "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json",
+    "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/select.json"
   ],
   "files": [
     {

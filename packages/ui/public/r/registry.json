@@ -297,7 +297,7 @@
         "react-aria-components"
       ],
       "registryDependencies": [
-        "button"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json"
       ]
     },
     {
@@ -347,7 +347,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "button"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json"
       ]
     },
     {
@@ -430,7 +430,7 @@
         "cn"
       ],
       "registryDependencies": [
-        "separator"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/separator.json"
       ]
     },
     {
@@ -468,8 +468,8 @@
         "react-aria-components"
       ],
       "registryDependencies": [
-        "button",
-        "select"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json",
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/select.json"
       ]
     },
     {
@@ -504,7 +504,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "button"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json"
       ]
     },
     {
@@ -557,7 +557,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "button"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json"
       ]
     },
     {
@@ -592,8 +592,8 @@
         "react-aria-components"
       ],
       "registryDependencies": [
-        "button",
-        "input-group"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json",
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/input-group.json"
       ]
     },
     {
@@ -613,8 +613,8 @@
         "react-aria-components"
       ],
       "registryDependencies": [
-        "dialog",
-        "input-group"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/dialog.json",
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/input-group.json"
       ]
     },
     {
@@ -652,7 +652,7 @@
         "react-aria-components"
       ],
       "registryDependencies": [
-        "button"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json"
       ]
     },
     {
@@ -736,8 +736,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "label",
-        "separator"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/label.json",
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/separator.json"
       ]
     },
     {
@@ -773,9 +773,9 @@
         "react-aria-components"
       ],
       "registryDependencies": [
-        "button",
-        "input",
-        "textarea"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json",
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/input.json",
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/textarea.json"
       ]
     },
     {
@@ -828,7 +828,7 @@
         "react-aria-components"
       ],
       "registryDependencies": [
-        "separator"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/separator.json"
       ]
     },
     {
@@ -894,8 +894,8 @@
         "cn"
       ],
       "registryDependencies": [
-        "button",
-        "dropdown-menu"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json",
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/dropdown-menu.json"
       ]
     },
     {
@@ -915,7 +915,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "button"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json"
       ]
     },
     {
@@ -980,7 +980,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "button"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json"
       ]
     },
     {
@@ -1032,7 +1032,7 @@
         "@phosphor-icons/react"
       ],
       "registryDependencies": [
-        "button"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json"
       ]
     },
     {
@@ -1099,7 +1099,7 @@
         "react-aria-components"
       ],
       "registryDependencies": [
-        "input-group"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/input-group.json"
       ]
     },
     {
@@ -1135,7 +1135,7 @@
         "react-aria-components"
       ],
       "registryDependencies": [
-        "button"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json"
       ]
     },
     {
@@ -1156,13 +1156,13 @@
         "react-aria-components"
       ],
       "registryDependencies": [
-        "button",
-        "input",
-        "separator",
-        "sheet",
-        "skeleton",
-        "tooltip",
-        "use-mobile"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json",
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/input.json",
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/separator.json",
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/sheet.json",
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/skeleton.json",
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/tooltip.json",
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/use-mobile.json"
       ]
     },
     {
@@ -1212,7 +1212,7 @@
         "sonner"
       ],
       "registryDependencies": [
-        "theme-provider"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/theme-provider.json"
       ]
     },
     {
@@ -1313,7 +1313,7 @@
         "react-aria-components"
       ],
       "registryDependencies": [
-        "toggle"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/toggle.json"
       ]
     },
     {
@@ -1366,7 +1366,7 @@
         "react-aria-components"
       ],
       "registryDependencies": [
-        "collapsible"
+        "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/collapsible.json"
       ]
     }
   ]

@@ -9,7 +9,7 @@
     "react-aria-components"
   ],
   "registryDependencies": [
-    "input-group"
+    "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/input-group.json"
   ],
   "files": [
     {

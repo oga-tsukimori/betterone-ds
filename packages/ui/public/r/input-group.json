@@ -9,9 +9,9 @@
     "react-aria-components"
   ],
   "registryDependencies": [
-    "button",
-    "input",
-    "textarea"
+    "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json",
+    "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/input.json",
+    "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/textarea.json"
   ],
   "files": [
     {

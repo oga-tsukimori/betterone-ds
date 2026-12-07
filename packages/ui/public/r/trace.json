@@ -9,7 +9,7 @@
     "react-aria-components"
   ],
   "registryDependencies": [
-    "collapsible"
+    "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/collapsible.json"
   ],
   "files": [
     {

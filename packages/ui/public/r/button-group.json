@@ -8,7 +8,7 @@
     "cn"
   ],
   "registryDependencies": [
-    "separator"
+    "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/separator.json"
   ],
   "files": [
     {

@@ -7,8 +7,8 @@
     "cn"
   ],
   "registryDependencies": [
-    "button",
-    "dropdown-menu"
+    "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json",
+    "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/dropdown-menu.json"
   ],
   "files": [
     {

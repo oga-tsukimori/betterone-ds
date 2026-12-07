@@ -9,7 +9,7 @@
     "@phosphor-icons/react"
   ],
   "registryDependencies": [
-    "button"
+    "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/button.json"
   ],
   "files": [
     {

@@ -9,8 +9,8 @@
     "react-aria-components"
   ],
   "registryDependencies": [
-    "dialog",
-    "input-group"
+    "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/dialog.json",
+    "https://raw.githubusercontent.com/oga-tsukimori/betterone-ds/main/packages/ui/public/r/input-group.json"
   ],
   "files": [
     {
