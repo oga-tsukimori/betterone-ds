@@ -82,4 +82,4 @@ React 19 · Tailwind CSS 4 · React Aria · Next.js · Storybook 11
 
 ## Author
 
-Designed and built by **[Gaga](https://www.linkedin.com/in/yoon-nadi-soe/)**.
+Designed and built with 💕 by **[Gaga](https://www.linkedin.com/in/yoon-nadi-soe/)**.
